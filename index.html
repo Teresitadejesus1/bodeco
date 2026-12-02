@@ -418,7 +418,7 @@ const drawA=()=>{
   $("ppN").textContent=CA.pp;
   document.querySelectorAll("#segA button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===CA.m));
   const d=byId(CA.id);const mes=CA.m===12?d.y:d.p;const each=Math.round(mes/CA.pp/10)*10;
-  $("outA").innerHTML=`<p class="k">Cada uno paga</p><p class="r">${clp(each)} <small>al mes</small></p><p>${esc(d.n)} para ${CA.pp} ${CA.pp===1?"persona":"personas"}, por ${CA.m} meses.</p><hr><p>Y cuando se cambien, lo retiramos. Nadie tiene que guardarlo ni venderlo.</p>`;
+  $("outA").innerHTML=`<p class="k">Cada uno paga</p><p class="r">${clp(each)} <small>al mes</small></p><p style="font-size:22px">${CA.m===12?"Al año":"En 6 meses"}: <b>${clp(each*CA.m)}</b> por persona</p><p>${esc(d.n)} para ${CA.pp} ${CA.pp===1?"persona":"personas"}, por ${CA.m} meses.</p><hr><p>Y cuando se cambien, lo retiramos. Nadie tiene que guardarlo ni venderlo.</p>`;
 };
 const drawB=()=>{
   $("pickB").innerHTML=DUP.map(([n,p],i)=>`<button type="button" data-b="${i}" aria-pressed="${CB.sel.has(i)}">${n}<span>${clp(p)}</span></button>`).join("");
