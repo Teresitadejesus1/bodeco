@@ -262,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="ctabs" role="tablist"><button type="button" role="tab" data-ct="a" aria-selected="true">Vivimos varios</button><button type="button" role="tab" data-ct="b" aria-selected="false">Nos vamos a vivir juntos</button><button type="button" role="tab" data-ct="c" aria-selected="false">Tengo una bodega</button></div>
   <div class="calc" id="calcA">
     <div class="cin">
-      <p class="q">¿Qué quieren arrendar para la casa?</p><div class="pick" id="pickA"></div>
+      <p class="q">¿Qué quieren arrendar entre todos?</p><div class="pick" id="pickA"></div>
       <p class="q">¿Cuántos viven?</p><div class="ppl"><button type="button" id="ppMinus" aria-label="Una persona menos">−</button><b id="ppN">3</b><span>personas</span><button type="button" id="ppPlus" aria-label="Una persona más">+</button></div>
       <p class="q">¿Por cuánto tiempo?</p><div class="seg" id="segA"><button type="button" data-m="6" aria-pressed="false">6 meses</button><button type="button" data-m="12" aria-pressed="true">12 meses</button></div>
     </div>
@@ -411,15 +411,14 @@ $("df").addEventListener("click",e=>{const L=S.lists.find(l=>l.id===S.active);if
 });
 
 const DUP=[["Sofá",12000],["Cama 2 plazas",10000],["Refrigerador",18000],["Lavadora",15000],["Comedor",15000],["Microondas",4000],["Escritorio",6000],["Sitial",7000]];
-const CA={sel:new Set(["refri"]),pp:3,m:12},CB={sel:new Set([0,1,2]),m:12};
+const CA={id:"refri",pp:3,m:12},CB={sel:new Set([0,1,2]),m:12};
 const rentables=D.filter(d=>d.id!=="pack");
 const drawA=()=>{
-  $("pickA").innerHTML=rentables.map(d=>`<button type="button" data-a="${d.id}" aria-pressed="${CA.sel.has(d.id)}">${esc(d.n)}<span>${clp(d.p)}</span></button>`).join("");
+  $("pickA").innerHTML=rentables.map(d=>`<button type="button" data-a="${d.id}" aria-pressed="${CA.id===d.id}">${esc(d.n)}</button>`).join("");
   $("ppN").textContent=CA.pp;
   document.querySelectorAll("#segA button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===CA.m));
-  const its=rentables.filter(d=>CA.sel.has(d.id));const k=CA.m===12?"y":"p";
-  const mes=its.reduce((a,b)=>a+b[k],0);const tot=mes*CA.m;const each=Math.round(tot/CA.pp/10)*10;const eachM=Math.round(mes/CA.pp/10)*10;
-  $("outA").innerHTML=its.length?`<p class="k">Cada uno paga</p><p class="r">${clp(eachM)} <small>al mes</small></p><p>${clp(each)} por persona en ${CA.m} meses. La casa completa paga ${clp(tot)}.</p><hr><p>Y cuando se cambien, lo retiramos. Nadie tiene que quedarse con nada, ni guardarlo ni venderlo.</p>`:`<p>Elige al menos una cosa para ver cuánto paga cada uno.</p>`;
+  const d=byId(CA.id);const mes=CA.m===12?d.y:d.p;const each=Math.round(mes/CA.pp/10)*10;
+  $("outA").innerHTML=`<p class="k">Cada uno paga</p><p class="r">${clp(each)} <small>al mes</small></p><p>${esc(d.n)} para ${CA.pp} ${CA.pp===1?"persona":"personas"}, por ${CA.m} meses.</p><hr><p>Y cuando se cambien, lo retiramos. Nadie tiene que guardarlo ni venderlo.</p>`;
 };
 const drawB=()=>{
   $("pickB").innerHTML=DUP.map(([n,p],i)=>`<button type="button" data-b="${i}" aria-pressed="${CB.sel.has(i)}">${n}<span>${clp(p)}</span></button>`).join("");
@@ -427,7 +426,7 @@ const drawB=()=>{
   const mes=[...CB.sel].reduce((a,i)=>a+DUP[i][1]*(CB.m===12?.85:1),0)/2;const m=Math.round(mes/100)*100;
   $("outB").innerHTML=CB.sel.size?`<p class="k">Ganarías aprox.</p><p class="r">${clp(m)} <small>al mes</small></p><p>${clp(m*CB.m)} en ${CB.m} meses, por cosas que hoy estarían repetidas o guardadas.</p><hr><p>Se van a vivir juntos y no tienen que elegir qué vender: lo repetido lo arrendamos y siguen siendo sus cosas.</p>`:`<p>Elige lo que les queda repetido para ver cuánto podrías ganar.</p>`;
 };
-$("pickA").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.dataset.a;CA.sel.has(id)?CA.sel.delete(id):CA.sel.add(id);drawA()});
+$("pickA").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;CA.id=b.dataset.a;drawA()});
 $("pickB").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;const i=+b.dataset.b;CB.sel.has(i)?CB.sel.delete(i):CB.sel.add(i);drawB()});
 $("ppMinus").addEventListener("click",()=>{CA.pp=Math.max(1,CA.pp-1);drawA()});
 $("ppPlus").addEventListener("click",()=>{CA.pp=Math.min(8,CA.pp+1);drawA()});
