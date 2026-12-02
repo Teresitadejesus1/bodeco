@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoDeco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE estudio de interiorismo: calmo, editorial, con aire
+   IDEA cada mueble como una ficha de catálogo de diseño, con medidas y tres fotos (en uso, sobre blanco, real)
+   PICTURE foto a todo lo ancho con titular gigante encima; fichas con foto grande y miniaturas
+   COLOUR arena, papel, café oscuro; el color lo ponen las fotos de los muebles
+   TYPE Inter Tight delgada y en mayúscula para titulares, Inter Tight para texto
+   LAYOUT hero a pantalla completa, intro con grilla de líneas finas, fichas en dos columnas; en teléfono todo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ece5dc,#191512);--paper:light-dark(#f6f2ec,#231e1a);--ink:light-dark(#2a1c15,#efe7dc);--mute:light-dark(#76695e,#ab9e90);--line:light-dark(#cbbdae,#3d342d);--brown:#3d2418;--cream:#f3ece3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.band{padding-block:clamp(48px,7vw,104px)}
+.up{text-transform:uppercase;letter-spacing:.02em;font-size:13px}
+.big{font-weight:400;text-transform:uppercase;letter-spacing:-.04em;line-height:.92;margin:0}
+.pillb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.02em;font-weight:500;border:1px solid currentColor;background:transparent;white-space:nowrap}
+.pillb.solid{background:var(--cream);color:#2a1c15;border-color:var(--cream)}
+.pillb.ink{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* hero */
+.hero{position:relative;min-height:min(94svh,860px);color:#fff;display:flex;flex-direction:column;background:#6b5a4a url(alfombra-uso.jpg) center 40%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,17,12,.55),rgba(25,17,12,.12) 45%,rgba(25,17,12,.5))}
+.hero>*{position:relative}
+.hero>.wrap{width:100%}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:18px}
+.logo{font-size:22px;text-decoration:none;letter-spacing:-.03em;font-weight:500}
+.logo i{font-style:normal;font-weight:300}
+.top nav{margin-left:auto;display:flex;gap:4px 18px;flex-wrap:wrap}
+.top nav a,.top nav button{text-decoration:none;background:none;border:0;padding:10px 0;text-transform:uppercase;font-size:12px;letter-spacing:.04em;color:#fff}
+.top nav button{text-decoration:underline;text-underline-offset:4px}
+.hcopy{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(24px,5vw,56px) 32px}
+.hcopy .up{margin:0 0 10px;opacity:.9}
+h1.big{font-size:clamp(46px,9vw,124px);max-width:11ch}
+.hfoot{display:flex;justify-content:flex-end}
+.hfoot div{max-width:300px;text-align:right}
+.hfoot p{margin:0 0 14px;font-size:15px;line-height:1.35}
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+.at{display:flex;align-items:baseline;gap:14px;margin:0 0 26px}
+.at .big{font-size:clamp(48px,7vw,84px);color:var(--ink);text-transform:none}
+.intro p.rel{max-width:42ch;margin:0 0 32px}
+.intro .ph1{aspect-ratio:16/11;object-fit:cover;width:100%}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);align-content:start;margin-top:clamp(0px,8vw,120px)}
+.stat{border-bottom:1px solid var(--line);padding:20px 18px;min-height:210px;display:flex;flex-direction:column;gap:10px}
+.stat:nth-child(odd){border-right:1px solid var(--line)}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.stat b{font-weight:400;font-size:clamp(32px,3.4vw,44px);letter-spacing:-.04em;line-height:1;margin-top:auto}
+.stat span{font-size:14px;line-height:1.35;max-width:24ch}
+.stat.dark{background:var(--brown);color:var(--cream);justify-content:space-between;border-color:var(--brown)}
+.stat.dark span{font-size:17px;max-width:20ch}
+.stat.dark a{font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+/* catálogo */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px;border-bottom:1px solid var(--line);padding-bottom:18px}
+h2.big{font-size:clamp(36px,5.4vw,68px)}
+.head p{margin:0;max-width:30ch;font-size:14px;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 28px}
+.chips button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:none;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:24px}
+.ficha{background:var(--paper);border-radius:14px;padding:18px 18px 20px}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ft .logo{font-size:30px}
+.ft .logo sup{font-size:16px;font-weight:300;margin-left:2px}
+.fg{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.fm{padding-right:16px;border-right:1px solid var(--line)}
+.fs{padding-left:14px;display:flex;flex-direction:column;gap:10px}
+.main{position:relative;aspect-ratio:1/1;background:var(--bg);overflow:hidden}
+.main img{width:100%;height:100%;object-fit:cover}
+.main.white img{object-fit:contain;background:#fff;padding:7%}
+.main .tag{position:absolute;left:10px;bottom:10px;background:var(--paper);padding:4px 10px;border-radius:999px;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.ph{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font-size:14px}
+.ph svg{display:block;width:58%;margin:0 auto 6px}
+.nm{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:14px 0 12px}
+.nm h3{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:400;line-height:1.12;letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.nm .up{font-size:11px;color:var(--mute);white-space:nowrap;padding-top:6px}
+.fb{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.fb .det{font-size:12px;line-height:1.35;max-width:16ch}
+.thumbs{display:flex;gap:6px}
+.thumbs button{width:58px;height:58px;padding:0;border:1px solid transparent;background:var(--bg);overflow:hidden;border-radius:2px;font-size:10px;text-transform:uppercase;color:var(--mute)}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs button svg{display:block;width:80%;margin:auto}
+.desc{font-size:12px;line-height:1.4;margin:0}
+.lbl{font-size:11px;color:var(--mute);margin:auto 0 2px}
+.dims{display:grid;gap:2px}
+.dims b{font-weight:400;font-size:clamp(28px,3vw,36px);letter-spacing:-.03em;line-height:1.05}
+.dims sup{font-size:11px;margin-left:2px;letter-spacing:0}
+.pend{font-size:13px;color:var(--mute);line-height:1.3}
+.pr{border-top:1px solid var(--line);padding-top:10px}
+.pr b{display:block;font-weight:500;font-size:24px;letter-spacing:-.02em;white-space:nowrap}
+.pr b small{font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0}
+.pl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:13px;padding-top:4px}
+.pl span:first-child{color:var(--mute);white-space:nowrap}
+.pl span:last-child{margin-left:auto}
+.pl span:last-child{white-space:nowrap}
+.pl s{color:var(--mute)}
+.pl strong{font-weight:600}
+.save{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;padding:10px 0 0;text-transform:uppercase;font-size:13px;letter-spacing:.03em;font-weight:500}
+.save svg{width:20px;height:20px}
+.save[aria-pressed=true] path{fill:currentColor}
+/* cómo funciona y dueños */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:36px}
+.step{padding:22px 22px 8px 0}
+.step+.step{border-left:1px solid var(--line);padding-left:22px}
+.step b{display:block;font-weight:400;font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.step p{margin:0;font-size:15px;max-width:30ch}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.ctabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:none;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+.ctabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--paper);border-radius:14px;overflow:hidden}
+.calc[hidden]{display:none}
+.cin{padding:28px}
+.q{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.q:not(:first-child){margin-top:24px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;display:inline-flex;gap:8px;align-items:center}
+.pick button span{color:var(--mute);font-size:12px;white-space:nowrap}
+.pick button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.pick button[aria-pressed=true] span{color:var(--bg);opacity:.75}
+.ppl{display:inline-flex;align-items:center;gap:12px}
+.ppl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:none;font-size:20px}
+.ppl b{font-size:32px;font-weight:400;min-width:1.2em;text-align:center}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{min-height:42px;padding:0 18px;border:0;background:none;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cout{color:#f3ece3;padding:32px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.cout .k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.85;margin:0}
+.cout .r{font-size:clamp(44px,6vw,76px);letter-spacing:-.04em;line-height:1;margin:0;white-space:nowrap}
+.cout .r small{font-size:16px;letter-spacing:0}
+.cout p{margin:0;font-size:16px;line-height:1.45}
+.cout hr{border:0;border-top:1px solid rgba(243,236,227,.35);margin:6px 0;width:100%}
+.money{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);border-radius:999px;padding:0 18px;min-height:46px}
+.money input{border:0;background:none;font:400 20px "Inter Tight",sans-serif;color:var(--ink);width:9ch}
+.money input:focus{outline:none}
+.money:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+.serif{font-weight:400;font-size:26px;margin:0 0 10px;letter-spacing:-.02em}
+.zig{position:relative;margin-top:44px;display:grid;gap:clamp(40px,6vw,72px)}
+.zig::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.zr{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0}
+.zt{text-align:center;max-width:300px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.6}
+.zt p{margin:0}
+.zr.flip .zt{order:2}
+.zp{position:relative;aspect-ratio:5/4;margin:0 clamp(0px,4vw,48px)}
+.zp::before{content:"";position:absolute;top:-14%;bottom:-14%;width:58%;background:var(--c)}
+.zp.right::before{right:-6%}
+.zp.left::before{left:-6%}
+.zp img{position:relative;width:100%;height:100%;object-fit:cover}
+.zp.right{margin-left:-8%}
+.zp.left{margin-right:-8%}
+.owners{background:var(--brown);color:var(--cream)}
+.owners .steps,.owners .step+.step{border-color:rgba(243,236,227,.3)}
+.owners .lead{font-size:18px;max-width:40ch;margin:22px 0 0}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.float{position:fixed;right:18px;bottom:18px;z-index:10;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+/* listas */
+.scrim{position:fixed;inset:0;background:rgba(20,12,8,.4);z-index:15;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:var(--paper);z-index:20;transform:translateX(105%);transition:transform .3s,visibility .3s;visibility:hidden;display:flex;flex-direction:column}
+.drawer.open{transform:none;visibility:visible}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h2{flex:1;font-size:30px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:16px}
+.ltabs{display:flex;gap:6px;overflow-x:auto;padding:14px 18px}
+.ltabs button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px}
+.ltabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.db{flex:1;overflow-y:auto;padding:0 18px 16px}
+.lname{width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);padding:0;font:400 20px "Inter Tight",sans-serif;background:none;color:var(--ink);margin-bottom:6px}
+.row{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row img,.row .mini{width:60px;height:60px;object-fit:cover;background:var(--bg)}
+.row .mini svg{width:80%;margin:12% auto}
+.row .det{font-size:13px;color:var(--mute)}
+.rm{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none}
+.plazo{display:flex;gap:6px;margin:16px 0 8px}
+.plazo button{flex:1;min-height:42px;border-radius:999px;border:1px solid var(--ink);background:none;font-size:13px}
+.plazo button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;font-size:22px;letter-spacing:-.02em}
+.tot span:last-child{white-space:nowrap}
+.note{font-size:12px;color:var(--mute);margin:4px 0 0}
+.df{padding:14px 18px;border-top:1px solid var(--line);display:grid;gap:6px}
+.lk{background:none;border:0;color:var(--mute);text-decoration:underline;min-height:40px;font-size:13px}
+.modal{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:16px;background:rgba(20,12,8,.45)}
+.modal.on{display:grid}
+.box{background:var(--paper);border-radius:14px;width:min(420px,100%);max-height:90vh;overflow-y:auto;padding:22px}
+.box h3{margin:0;font-size:26px;font-weight:400;letter-spacing:-.02em}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:none;text-align:left}
+.opt .tk{width:20px;height:20px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:12px;flex:none}
+.opt[aria-pressed=true] .tk{background:var(--ink);color:var(--paper)}
+.newl{display:flex;gap:8px;margin-top:12px}
+.newl input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:none;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;font-size:14px}
+.toast.on{opacity:1}
+@media(max-width:820px){.intro{grid-template-columns:1fr}.stats{margin-top:0}.steps{grid-template-columns:1fr}.step+.step{border-left:0;border-top:1px solid var(--line);padding-left:0}.owners .step+.step{border-color:rgba(243,236,227,.3)}}
+@media(max-width:700px){.zig::before{display:none}.zig{gap:96px}.zr{grid-template-columns:1fr;gap:72px}.zr.flip .zt{order:0}.zp.right,.zp.left{margin:0 10% 0 4%}.zp.left{margin:0 4% 0 10%}}
+@media(max-width:560px){.top nav a{display:none}.fg{grid-template-columns:1fr}.fm{border-right:0;padding-right:0}.fs{padding-left:0;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.lbl{margin-top:4px}.hfoot{justify-content:flex-start}.hfoot div{text-align:left}.stat{min-height:190px;padding:16px 12px}.stat b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.drawer,.toast{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="inicio">
+  <div class="wrap top">
+    <a class="logo" href="#inicio">Bo<i>Deco</i></a>
+    <nav>
+      <a href="#muebles">Muebles</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#bodega">Tengo muebles en bodega</a>
+      <button type="button" data-open-lists>Mis listas</button>
+    </nav>
+  </div>
+  <div class="wrap hcopy">
+    <div><p class="up">Arriendo de muebles · Santiago</p><h1 class="big">Arma tu depto, sin comprar muebles</h1></div>
+    <div class="hfoot"><div><p>Arriéndalos por 6 meses o más. Cuando te vayas, los retiramos.</p><a class="pillb solid" href="#muebles">Ver muebles</a></div></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap intro">
+  <div>
+    <div class="at"><span class="up">En</span><span class="big">BoDeco,</span></div>
+    <p class="rel">creemos que armar tu casa no debería obligarte a comprar todo de una. Hay muebles lindos esperando en bodegas y gente armando su depto sin saber cuánto se va a quedar. Nosotros los juntamos: arriendas lo que necesitas y, cuando te cambias, no cargas con nada.</p>
+    <img class="ph1" src="sitial-uso.jpg" alt="Sitial giratorio naranjo junto a una mesa de centro">
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="k">Arriendo mínimo</span><b>6 meses</b><span>Arma tu depto sin comprar nada y con todo listo para vivir.</span></div>
+    <div class="stat"><span class="k">Si arriendas por un año</span><b>15% menos</b><span>en el precio mensual de todos tus muebles.</span></div>
+    <div class="stat"><span class="k">Garantía</span><b>1 mes</b><span>Se te devuelve completa cuando terminas el arriendo.</span></div>
+    <div class="stat dark"><span>No compres lo que vas a dejar. Arriéndalo.</span><a href="#muebles">Ver muebles ↗</a></div>
+  </div>
+</div></section>
+
+<section class="band" id="muebles" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 class="big">Disponibles para arrendar</h2><p>Muebles, electro y terraza para tu depto. Precios por mes con arriendo de 6 meses.</p></div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar"><button type="button" data-f="all" aria-pressed="true">Todo</button><button type="button" data-f="m" aria-pressed="false">Muebles</button><button type="button" data-f="e" aria-pressed="false">Electro</button><button type="button" data-f="t" aria-pressed="false">Terraza</button></div>
+  <div class="fichas" id="grid"></div>
+</div></section>
+
+<section class="band" id="calcula" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2 class="big">Haz la cuenta</h2><p>Tres ejemplos de cómo BoDeco te sirve, con los precios de la web.</p></div>
+  <div class="ctabs" role="tablist"><button type="button" role="tab" data-ct="a" aria-selected="true">Vivimos varios</button><button type="button" role="tab" data-ct="b" aria-selected="false">Nos vamos a vivir juntos</button><button type="button" role="tab" data-ct="c" aria-selected="false">Tengo una bodega</button></div>
+  <div class="calc" id="calcA">
+    <div class="cin">
+      <p class="q">¿Qué quieren arrendar para la casa?</p><div class="pick" id="pickA"></div>
+      <p class="q">¿Cuántos viven?</p><div class="ppl"><button type="button" id="ppMinus" aria-label="Una persona menos">−</button><b id="ppN">3</b><span>personas</span><button type="button" id="ppPlus" aria-label="Una persona más">+</button></div>
+      <p class="q">¿Por cuánto tiempo?</p><div class="seg" id="segA"><button type="button" data-m="6" aria-pressed="false">6 meses</button><button type="button" data-m="12" aria-pressed="true">12 meses</button></div>
+    </div>
+    <div class="cout" style="background:#8a4a2b" aria-live="polite" id="outA"></div>
+  </div>
+  <div class="calc" id="calcB" hidden>
+    <div class="cin">
+      <p class="q">¿Qué cosas les quedan repetidas al juntarse?</p><div class="pick" id="pickB"></div>
+      <p class="q">¿Por cuánto tiempo lo arriendas?</p><div class="seg" id="segB"><button type="button" data-m="6" aria-pressed="false">6 meses</button><button type="button" data-m="12" aria-pressed="true">12 meses</button></div>
+      <p class="note" style="margin-top:14px">Precios referenciales por tipo de mueble. Recibes la mitad del arriendo, los meses que esté arrendado.</p>
+    </div>
+    <div class="cout" style="background:#2c4a3b" aria-live="polite" id="outB"></div>
+  </div>
+  <div class="calc" id="calcC" hidden>
+    <div class="cin">
+      <p class="q">¿De qué tamaño es tu bodega?</p><div class="pick" id="pickC"></div>
+      <p class="q">¿Cuánto pagas hoy al mes?</p><div class="money"><span>$</span><input id="payC" type="number" inputmode="numeric" min="0" step="1000" aria-label="Cuánto pagas al mes por tu bodega"></div>
+      <p class="note" style="margin-top:14px">Precio de mercado según bodegas self storage en Santiago (diciembre 2026). Si pagas otro monto, cámbialo. La ganancia supone que todo lo guardado se arrienda por 6 meses o más, con tu 50%.</p>
+    </div>
+    <div class="cout" style="background:#3d2418" aria-live="polite" id="outC"></div>
+  </div>
+</div></section>
+
+<section class="band" id="como" style="background:var(--paper)"><div class="wrap">
+  <h2 class="big">Cómo funciona</h2>
+  <div class="zig">
+    <div class="zr"><div class="zt"><h3 class="serif">Arma tu lista</h3><p>Guarda los muebles que te gustan. Puedes tener una lista por pieza: tu living, tu pieza, tu rincón de lectura.</p></div><div class="zp right" style="--c:#8a4a2b"><img src="alfombra-uso.jpg" alt="Alfombra a rayas en un living de piedra y madera" loading="lazy"></div></div>
+    <div class="zr flip"><div class="zt"><h3 class="serif">Escríbenos</h3><p>Mándanos tu lista por Instagram y te confirmamos disponibilidad, flete y fecha de entrega.</p></div><div class="zp left" style="--c:#2c4a3b"><img src="sitial-blanco.jpg" alt="Sitial giratorio naranjo sobre fondo blanco" loading="lazy" style="object-fit:contain;background:#fff;padding:6%"></div></div>
+    <div class="zr"><div class="zt"><h3 class="serif">Vívelo</h3><p>Los recibes limpios en tu depto, por 6 meses o más. Cuando te vayas, los retiramos.</p></div><div class="zp right" style="--c:#dcd2c3"><img src="sitial-uso.jpg" alt="Sitial naranjo en un living luminoso" loading="lazy"></div></div>
+  </div>
+</div></section>
+
+<section class="band owners" id="bodega"><div class="wrap">
+  <h2 class="big">Libera tu bodega, sin vender tus muebles</h2>
+  <p class="lead">Arriéndalos con nosotros y genera ingresos mientras no los usas.</p>
+  <div class="steps">
+    <div class="step"><b>Mándanos fotos</b><p>Con medidas y estado. No tienes que mover nada todavía.</p></div>
+    <div class="step"><b>Los publicamos</b><p>Les ponemos precio, los mostramos y respondemos a los interesados.</p></div>
+    <div class="step"><b>Generas ingresos</b><p>Cada mes que tus muebles estén arrendados, recibes la mitad del arriendo.</p></div>
+  </div>
+  <p style="margin:36px 0 0"><a class="pillb solid" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Escríbenos por Instagram ↗</a></p>
+</div></section>
+
+<footer><div class="wrap"><span>BoDeco · Santiago · <a href="https://instagram.com/bodeco.cl" target="_blank" rel="noopener">@bodeco.cl</a></span><span>Fotos en uso y sobre blanco: referencia de cada marca</span></div></footer>
+
+<button class="pillb ink float" type="button" data-open-lists>Mis listas · <span id="favCount">0</span></button>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Mis listas" aria-hidden="true">
+  <div class="dh"><h2 class="big">Mis listas</h2><button class="x" id="closeLists" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="ltabs" id="ltabs" role="tablist"></div>
+  <div class="db" id="db"></div>
+  <div class="df" id="df"></div>
+</aside>
+
+<div class="modal" id="saveM" role="dialog" aria-modal="true" aria-labelledby="saveT"><div class="box">
+  <h3 id="saveT">Guardar en…</h3><p class="note" id="saveName" style="margin:2px 0 6px"></p>
+  <div id="saveOpts"></div>
+  <form class="newl" id="newForm"><input id="newName" placeholder="Nueva lista, ej: Mi pieza" maxlength="30" aria-label="Nombre de la nueva lista"><button class="pillb ink" type="submit">Crear</button></form>
+  <div style="margin-top:16px;text-align:right"><button class="pillb" type="button" data-close>Listo</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const IG="https://ig.me/m/bodeco.cl";
+const pouf=`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="80" rx="46" ry="6" fill="#000" opacity=".12"/><rect x="16" y="26" width="88" height="50" rx="14" fill="#b4532f"/><ellipse cx="60" cy="27" rx="44" ry="11" fill="#cf6a42"/><path d="M60 16v22" stroke="#9c4525" stroke-width="2"/></svg>`;
+const ART={
+ pouf:pouf,
+ refri:`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="86" rx="26" ry="3" fill="#000" opacity=".12"/><rect x="40" y="3" width="40" height="82" rx="4" fill="#e6e1d8" stroke="#bcb3a6"/><path d="M40 33h40" stroke="#bcb3a6"/><rect x="73" y="12" width="2.5" height="14" rx="1" fill="#8d8478"/><rect x="73" y="40" width="2.5" height="22" rx="1" fill="#8d8478"/></svg>`,
+ micro:`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="74" rx="46" ry="4" fill="#000" opacity=".12"/><rect x="16" y="24" width="88" height="48" rx="5" fill="#2f2f2f"/><rect x="22" y="30" width="58" height="36" rx="3" fill="#4a4a4a"/><rect x="85" y="32" width="14" height="6" rx="1" fill="#7cc4a8"/><circle cx="92" cy="50" r="4" fill="#bdbdbd"/><circle cx="92" cy="62" r="4" fill="#bdbdbd"/></svg>`,
+ air:`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="84" rx="30" ry="4" fill="#000" opacity=".12"/><path d="M36 20q0-12 24-12t24 12v58q0 4-4 4H40q-4 0-4-4z" fill="#262626"/><rect x="42" y="16" width="36" height="12" rx="3" fill="#3d3d3d"/><circle cx="60" cy="22" r="3" fill="#e2501a"/><rect x="40" y="46" width="40" height="30" rx="4" fill="#333"/><rect x="52" y="54" width="16" height="5" rx="2" fill="#777"/></svg>`,
+ parrilla:`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="86" rx="40" ry="3" fill="#000" opacity=".12"/><rect x="34" y="16" width="52" height="16" rx="8" fill="#2b2f33"/><rect x="32" y="30" width="56" height="26" rx="2" fill="#3a3f44"/><rect x="14" y="32" width="18" height="3" fill="#9aa1a6"/><rect x="88" y="32" width="18" height="3" fill="#9aa1a6"/><circle cx="44" cy="44" r="2.5" fill="#c9cdd0"/><circle cx="54" cy="44" r="2.5" fill="#c9cdd0"/><circle cx="64" cy="44" r="2.5" fill="#c9cdd0"/><rect x="38" y="56" width="3" height="24" fill="#2b2f33"/><rect x="79" y="56" width="3" height="24" fill="#2b2f33"/><rect x="38" y="68" width="44" height="3" fill="#2b2f33"/><circle cx="40" cy="82" r="3.5" fill="#222"/><circle cx="80" cy="82" r="3.5" fill="#222"/></svg>`,
+ lava:`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="86" rx="32" ry="3" fill="#000" opacity=".12"/><rect x="30" y="4" width="60" height="80" rx="5" fill="#ece8e1" stroke="#bcb3a6"/><path d="M30 18h60" stroke="#bcb3a6"/><circle cx="78" cy="11" r="3" fill="#8d8478"/><circle cx="60" cy="50" r="22" fill="#d5cfc5"/><circle cx="60" cy="50" r="15" fill="#8fa9b8"/></svg>`
+};
+const D=[
+ {id:"alfombra",n:"Alfombra STOCKHOLM",tag:"IKEA",d:"Lana tejida a mano, rayas negro y crudo. Se entrega recién lavada.",e:"2 años de uso",dims:null,p:10000,y:8500,g:[["alfombra-uso.jpg","En uso"],["alfombra-blanco.jpg","Sobre blanco"],[null,"Real"]]},
+ {id:"sitial",n:"Sitial giratorio DYVLINGE",tag:"IKEA",d:"Pana ancha naranja, base cromada de cinco patas. Gira y se ajusta.",e:"Pana Kelinge naranja",dims:null,p:7000,y:6000,g:[["sitial-uso.jpg","En uso"],["sitial-blanco.jpg","Sobre blanco"],[null,"Real"]]},
+ {id:"poufs",n:"2 poufs LaZario Terra",tag:"Amoblé",d:"Velvet terracota, estructura de madera. Sirven de asiento, apoyapiés o mesa auxiliar.",e:"Se arriendan de a par",dims:[["37","H"],["57","W"],["57","D"]],p:10000,y:8500,g:[["@pouf","En uso"],["@pouf","Sobre blanco"],[null,"Real"]],cat:"m"},
+ {id:"refri",n:"Refrigerador No Frost",tag:"Electro",cat:"e",d:"Dos puertas, freezer arriba. Se entrega limpio y revisado.",e:"Precio referencial",dims:null,p:18000,y:15300,g:[["@refri","En uso"],["@refri","Sobre blanco"],[null,"Real"]]},
+ {id:"lavadora",n:"Lavadora 8 kg",tag:"Electro",cat:"e",d:"Carga frontal, para el día a día de un depto. Se entrega limpia y revisada.",e:"Precio referencial",dims:null,p:15000,y:12750,g:[["@lava","En uso"],["@lava","Sobre blanco"],[null,"Real"]]},
+ {id:"micro",n:"Microondas",tag:"Electro",cat:"e",d:"Tamaño mediano, con grill. Se entrega limpio y revisado.",e:"Precio referencial",dims:null,p:4000,y:3400,g:[["@micro","En uso"],["@micro","Sobre blanco"],[null,"Real"]]},
+ {id:"airfryer",n:"Airfryer",tag:"Electro",cat:"e",d:"Freidora de aire de 4 litros. Se entrega limpia y revisada.",e:"Precio referencial",dims:null,p:3500,y:3000,g:[["@air","En uso"],["@air","Sobre blanco"],[null,"Real"]]},
+ {id:"parrilla",n:"Parrilla a gas 3 quemadores",tag:"Terraza",cat:"t",d:"Con bandejas laterales y ruedas. Se entrega limpia y sin balón de gas.",e:"Precio referencial",dims:null,p:12000,y:10200,g:[["@parrilla","En uso"],["@parrilla","Sobre blanco"],[null,"Real"]]},
+ {id:"pack",n:"Pack Rincón Terra",tag:"Pack",d:"La alfombra a rayas, el sitial naranjo y los dos poufs terracota, juntos y más baratos que por separado.",e:"3 piezas, un rincón listo",inc:["Alfombra STOCKHOLM","Sitial DYVLINGE","2 poufs LaZario"],p:24000,y:20400,g:[["sitial-uso.jpg","En uso"],["alfombra-uso.jpg","En uso"],[null,"Real"]]}
+];
+const clp=n=>"$"+n.toLocaleString("es-CL");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const byId=id=>D.find(d=>d.id===id);
+const view={};
+const mainHtml=(d,i)=>{const[src,label]=d.g[i];if(src&&src[0]==="@")return`<div class="ph"><div>${ART[src.slice(1)]}Foto ${label.toLowerCase()} pendiente</div></div><span class="tag">${label}</span>`;if(!src)return`<div class="ph"><div><span style="display:block;color:var(--ink);font-size:18px;margin-bottom:4px">Foto real</span>La foto del mueble que te llega, muy pronto.</div></div><span class="tag">Real</span>`;return`<img src="${src}" alt="${esc(d.n)}, ${label.toLowerCase()}"><span class="tag">${label}</span>`};
+const thumbHtml=([src,label])=>src&&src[0]==="@"?ART[src.slice(1)]:src?`<img src="${src}" alt="">`:label;
+const thumb=d=>{const s=d.g[0][0];return s&&s[0]!=="@"?`<img src="${s}" alt="">`:`<div class="mini">${ART[(s||"@pouf").slice(1)]}</div>`};
+
+const KEY="bodeco-v4";let S;
+const fresh=()=>({lists:[{id:"l1",name:"Mi living",items:["alfombra","sitial"]}],active:"l1",plazo:6});
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+if(!S.lists||!S.lists.length)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const inAny=id=>S.lists.some(l=>l.items.includes(id));
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)};
+const heart=`<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+
+const ficha=d=>{const i=view[d.id]||0;const side=d.inc?`<p class="lbl">Incluye</p><div class="pend" style="color:var(--ink)">${d.inc.map(esc).join("<br>")}</div>`:d.dims?`<p class="lbl">Medidas en cm</p><div class="dims">${d.dims.map(([v,k])=>`<b>${v}<sup>${k}</sup></b>`).join("")}</div>`:`<p class="lbl">Medidas</p><div class="pend">Por confirmar</div>`;
+return`<article class="ficha"><div class="ft"><span class="logo">Bo<i>Deco</i><sup>✳</sup></span><span class="up">${esc(d.tag)}</span></div><div class="fg"><div class="fm"><div class="main${d.g[i][1]==="Sobre blanco"?" white":""}" id="main-${d.id}">${mainHtml(d,i)}</div><div class="nm"><h3>${esc(d.n)}</h3><span class="up">Disponible</span></div><div class="fb"><span class="det">${esc(d.e)}</span><div class="thumbs">${d.g.map((g,j)=>`<button type="button" data-show="${d.id}:${j}" aria-current="${i===j}" aria-label="Ver foto ${g[1].toLowerCase()}">${thumbHtml(g)}</button>`).join("")}</div></div></div><div class="fs"><p class="desc">${esc(d.d)}</p>${side}<div class="pr"><b>${clp(d.p)} <small>al mes</small></b><div class="pl"><span>6 meses</span><span>${clp(d.p*6)}</span></div><div class="pl"><span>12 meses</span><span><s>${clp(d.p*12)}</s> <strong>${clp(d.y*12)}</strong></span></div></div><button class="save" type="button" data-fav="${d.id}" aria-pressed="${inAny(d.id)}">${inAny(d.id)?"Guardado":"Guardar"} ${heart}</button></div></div></article>`};
+let F="all";
+const renderGrid=()=>{$("grid").innerHTML=D.filter(d=>F==="all"||(d.cat||"m")===F).map(ficha).join("")};
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;F=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGrid()});
+const renderCount=()=>{$("favCount").textContent=new Set(S.lists.flatMap(l=>l.items)).size};
+
+const listText=L=>{const its=L.items.map(byId).filter(Boolean);const k=S.plazo===12?"y":"p";const m=its.reduce((a,b)=>a+b[k],0);return`Hola BoDeco, quiero arrendar mi lista "${L.name}" por ${S.plazo} meses:\n`+its.map(d=>`• ${d.n}: ${clp(d[k])} al mes`).join("\n")+`\nTotal: ${clp(m)} al mes (${clp(m*S.plazo)} por ${S.plazo} meses)`};
+const renderLists=()=>{
+  if(!S.lists.find(l=>l.id===S.active))S.active=S.lists[0]?.id;
+  $("ltabs").innerHTML=S.lists.map(l=>`<button type="button" role="tab" data-tab="${l.id}" aria-selected="${l.id===S.active}">${esc(l.name)} (${l.items.length})</button>`).join("")+`<button type="button" data-tab="new">+ Nueva</button>`;
+  const L=S.lists.find(l=>l.id===S.active);
+  if(!L){$("db").innerHTML=`<p class="note">Todavía no tienes listas. Guarda cualquier mueble para partir.</p>`;$("df").innerHTML="";return}
+  const its=L.items.map(byId).filter(Boolean);const k=S.plazo===12?"y":"p";const m=its.reduce((a,b)=>a+b[k],0);
+  $("db").innerHTML=`<input class="lname" id="rename" value="${esc(L.name)}" maxlength="30" aria-label="Nombre de la lista">`+(its.length?its.map(d=>`<div class="row">${thumb(d)}<div>${esc(d.n)}<div class="det">${clp(d[k])} al mes</div></div><button class="rm" type="button" data-rm="${d.id}" aria-label="Quitar ${esc(d.n)}">✕</button></div>`).join("")+`<div class="plazo" role="group" aria-label="Plazo"><button type="button" data-plazo="6" aria-pressed="${S.plazo===6}">6 meses</button><button type="button" data-plazo="12" aria-pressed="${S.plazo===12}">12 meses · 15% menos</button></div><div class="tot"><span>Al mes</span><span>${clp(m)}</span></div><div class="tot" style="font-size:16px"><span>Total ${S.plazo} meses</span><span>${clp(m*S.plazo)}</span></div><p class="note">Flete y garantía de un mes se suman al confirmar.</p>`:`<p class="note">Esta lista está vacía. Vuelve a los muebles y guarda lo que te guste.</p>`);
+  $("df").innerHTML=its.length?`<a class="pillb ink" id="igBtn" href="${IG}" target="_blank" rel="noopener">Pedir esta lista por Instagram ↗</a><p class="note" style="text-align:center">Copiamos tu lista para que solo la pegues en el chat.</p><div style="display:flex;justify-content:space-between;flex-wrap:wrap"><button class="lk" type="button" id="copyBtn">Copiar lista</button><button class="lk" type="button" id="delBtn">Borrar lista</button></div>`:`<button class="lk" type="button" id="delBtn">Borrar lista</button>`;
+};
+const openDrawer=o=>{$("drawer").classList.toggle("open",o);$("scrim").classList.toggle("on",o);$("drawer").setAttribute("aria-hidden",!o);if(o){renderLists();$("closeLists").focus()}};
+const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast("No se pudo copiar")}};
+
+let cur=null;
+const renderSave=()=>{$("saveOpts").innerHTML=S.lists.map(l=>`<button type="button" class="opt" data-tog="${l.id}" aria-pressed="${l.items.includes(cur)}"><span class="tk">${l.items.includes(cur)?"✓":""}</span>${esc(l.name)}<span class="note" style="margin-left:auto">${l.items.length}</span></button>`).join("")};
+const openSave=id=>{cur=id;$("saveName").textContent=byId(id).n;renderSave();$("saveM").classList.add("on")};
+const closeModal=()=>{$("saveM").classList.remove("on");renderGrid();renderCount()};
+const addList=n=>{const l={id:"l"+Date.now(),name:n.trim()||"Nueva lista",items:[]};S.lists.push(l);save();return l};
+
+$("grid").addEventListener("click",e=>{const f=e.target.closest("[data-fav]");if(f)return openSave(f.dataset.fav);const s=e.target.closest("[data-show]");if(s){const[id,j]=s.dataset.show.split(":");view[id]=+j;renderGrid();const b=document.querySelector(`[data-show="${id}:${j}"]`);if(b)b.focus()}});
+document.querySelectorAll("[data-open-lists]").forEach(b=>b.addEventListener("click",()=>openDrawer(true)));
+$("saveOpts").addEventListener("click",e=>{const b=e.target.closest("[data-tog]");if(!b)return;const l=S.lists.find(x=>x.id===b.dataset.tog);const i=l.items.indexOf(cur);if(i>=0)l.items.splice(i,1);else{l.items.push(cur);toast("Guardado en "+l.name)}save();renderSave()});
+$("newForm").addEventListener("submit",e=>{e.preventDefault();const n=$("newName").value;if(!n.trim())return;const l=addList(n);l.items.push(cur);save();renderSave();$("newName").value="";toast("Guardado en "+l.name)});
+document.addEventListener("click",e=>{if(e.target.closest("[data-close]")||e.target.id==="saveM")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("saveM").classList.contains("on"))closeModal();else openDrawer(false)}});
+$("closeLists").addEventListener("click",()=>openDrawer(false));
+$("scrim").addEventListener("click",()=>openDrawer(false));
+$("ltabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const nw=b.dataset.tab==="new";if(nw)S.active=addList("Lista "+(S.lists.length+1)).id;else S.active=b.dataset.tab;save();renderLists();if(nw){$("rename").focus();$("rename").select()}});
+$("db").addEventListener("click",e=>{const r=e.target.closest("[data-rm]");const p=e.target.closest("[data-plazo]");const L=S.lists.find(l=>l.id===S.active);if(r){L.items=L.items.filter(x=>x!==r.dataset.rm);save();renderLists();renderGrid();renderCount()}if(p){S.plazo=+p.dataset.plazo;save();renderLists()}});
+$("db").addEventListener("change",e=>{if(e.target.id!=="rename")return;const L=S.lists.find(l=>l.id===S.active);L.name=e.target.value.trim()||L.name;save();renderLists()});
+$("df").addEventListener("click",e=>{const L=S.lists.find(l=>l.id===S.active);if(!L)return;
+  if(e.target.closest("#igBtn")){try{navigator.clipboard.writeText(listText(L)).then(()=>toast("Lista copiada, pégala en el chat")).catch(()=>{})}catch(x){}}
+  if(e.target.id==="copyBtn")copy(listText(L),"Lista copiada");
+  if(e.target.id==="delBtn"){if(e.target.dataset.sure){S.lists=S.lists.filter(l=>l!==L);save();renderLists();renderGrid();renderCount();toast("Lista borrada")}else{e.target.dataset.sure="1";e.target.textContent="Toca de nuevo para borrar"}}
+});
+
+const DUP=[["Sofá",12000],["Cama 2 plazas",10000],["Refrigerador",18000],["Lavadora",15000],["Comedor",15000],["Microondas",4000],["Escritorio",6000],["Sitial",7000]];
+const CA={sel:new Set(["refri"]),pp:3,m:12},CB={sel:new Set([0,1,2]),m:12};
+const rentables=D.filter(d=>d.id!=="pack");
+const drawA=()=>{
+  $("pickA").innerHTML=rentables.map(d=>`<button type="button" data-a="${d.id}" aria-pressed="${CA.sel.has(d.id)}">${esc(d.n)}<span>${clp(d.p)}</span></button>`).join("");
+  $("ppN").textContent=CA.pp;
+  document.querySelectorAll("#segA button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===CA.m));
+  const its=rentables.filter(d=>CA.sel.has(d.id));const k=CA.m===12?"y":"p";
+  const mes=its.reduce((a,b)=>a+b[k],0);const tot=mes*CA.m;const each=Math.round(tot/CA.pp/10)*10;const eachM=Math.round(mes/CA.pp/10)*10;
+  $("outA").innerHTML=its.length?`<p class="k">Cada uno paga</p><p class="r">${clp(eachM)} <small>al mes</small></p><p>${clp(each)} por persona en ${CA.m} meses. La casa completa paga ${clp(tot)}.</p><hr><p>Y cuando se cambien, lo retiramos. Nadie tiene que quedarse con nada, ni guardarlo ni venderlo.</p>`:`<p>Elige al menos una cosa para ver cuánto paga cada uno.</p>`;
+};
+const drawB=()=>{
+  $("pickB").innerHTML=DUP.map(([n,p],i)=>`<button type="button" data-b="${i}" aria-pressed="${CB.sel.has(i)}">${n}<span>${clp(p)}</span></button>`).join("");
+  document.querySelectorAll("#segB button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===CB.m));
+  const mes=[...CB.sel].reduce((a,i)=>a+DUP[i][1]*(CB.m===12?.85:1),0)/2;const m=Math.round(mes/100)*100;
+  $("outB").innerHTML=CB.sel.size?`<p class="k">Ganarías aprox.</p><p class="r">${clp(m)} <small>al mes</small></p><p>${clp(m*CB.m)} en ${CB.m} meses, por cosas que hoy estarían repetidas o guardadas.</p><hr><p>Se van a vivir juntos y no tienen que elegir qué vender: lo repetido lo arrendamos y siguen siendo sus cosas.</p>`:`<p>Elige lo que les queda repetido para ver cuánto podrías ganar.</p>`;
+};
+$("pickA").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.dataset.a;CA.sel.has(id)?CA.sel.delete(id):CA.sel.add(id);drawA()});
+$("pickB").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;const i=+b.dataset.b;CB.sel.has(i)?CB.sel.delete(i):CB.sel.add(i);drawB()});
+$("ppMinus").addEventListener("click",()=>{CA.pp=Math.max(1,CA.pp-1);drawA()});
+$("ppPlus").addEventListener("click",()=>{CA.pp=Math.min(8,CA.pp+1);drawA()});
+$("segA").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){CA.m=+b.dataset.m;drawA()}});
+$("segB").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){CB.m=+b.dataset.m;drawB()}});
+document.querySelector(".ctabs").addEventListener("click",e=>{const b=e.target.closest("[data-ct]");if(!b)return;document.querySelectorAll("[data-ct]").forEach(x=>x.setAttribute("aria-selected",x===b));$("calcA").hidden=b.dataset.ct!=="a";$("calcB").hidden=b.dataset.ct!=="b";$("calcC").hidden=b.dataset.ct!=="c"});
+drawA();drawB();
+const BOD=[["3 m²",45000,"Unas cajas y 2 o 3 muebles",25000],["6 m²",90000,"Living y pieza de un depto chico",50000],["7,5 m²",114000,"Casi todo un depto de 1 dormitorio",62000],["14 m²",206000,"Un depto completo de 2 dormitorios",110000]];
+const CC={i:1,pay:90000};
+const drawC=()=>{
+  $("pickC").innerHTML=BOD.map(([n,p,d],i)=>`<button type="button" data-c="${i}" aria-pressed="${CC.i===i}">${n}<span>${clp(p)}</span></button>`).join("");
+  if(document.activeElement!==$("payC"))$("payC").value=CC.pay;
+  const [n,p,d,r]=BOD[CC.i];const gana=Math.round(r/2/100)*100;const ahorro=CC.pay;const tot=ahorro+gana;
+  $("outC").innerHTML=`<p class="k">Dejas de pagar</p><p class="r">${clp(ahorro)} <small>al mes</small></p><p>Lo que hoy pagas por una bodega de ${n}: ${d.toLowerCase()}.</p><hr><p>Y además ganas aprox. <b>${clp(gana)} al mes</b> arrendando lo que tenías guardado.</p><p style="font-size:20px">A tu favor: <b>${clp(tot)} al mes</b>, ${clp(tot*12)} en un año.</p>`;
+};
+$("pickC").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;CC.i=+b.dataset.c;CC.pay=BOD[CC.i][1];drawC()});
+$("payC").addEventListener("input",e=>{CC.pay=Math.max(0,Math.round(+e.target.value||0));drawC()});
+drawC();
+
+renderGrid();renderCount();
+}
+</script>
+</body>
+</html>
