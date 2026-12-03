@@ -171,6 +171,20 @@ h2.big{font-size:clamp(36px,5.4vw,68px)}
 .zp img{position:relative;width:100%;height:100%;object-fit:cover}
 .zp.right{margin-left:-8%}
 .zp.left{margin-right:-8%}
+.guarda{background:#2c4a3b;color:var(--cream)}
+.guarda .steps,.guarda .step+.step,.gt div{border-color:rgba(243,236,227,.3)}
+.guarda .lead{font-size:18px;max-width:40ch;margin:22px 0 0}
+.gg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:36px;align-items:start}
+.gt{border-top:1px solid rgba(243,236,227,.3)}
+.gt div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid;font-size:16px}
+.gt div b{font-weight:400;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.gt .h{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+.gneed{background:var(--cream);color:#2a1c15;border-radius:14px;padding:22px}
+.gneed .up{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#76695e}
+.gneed h3{font-weight:400;font-size:24px;letter-spacing:-.02em;margin:8px 0 10px;line-height:1.1}
+.gneed p{margin:0 0 8px;font-size:15px}
+.gneed b{font-weight:400;font-size:30px;letter-spacing:-.03em}
+@media(max-width:820px){.gg{grid-template-columns:1fr}.guarda .step+.step{border-color:rgba(243,236,227,.3)}}
 .owners{background:var(--brown);color:var(--cream)}
 .owners .steps,.owners .step+.step{border-color:rgba(243,236,227,.3)}
 .owners .lead{font-size:18px;max-width:40ch;margin:22px 0 0}
@@ -243,6 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <a href="#muebles">Muebles</a>
       <a href="#como">Cómo funciona</a>
       <a href="#bodega">Tengo muebles en bodega</a>
+      <a href="#guarda">Tengo un espacio</a>
       <button type="button" data-open-lists>Mis listas</button>
     </nav>
   </div>
@@ -319,6 +334,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="step"><b>Generas ingresos</b><p>Cada mes que tus muebles estén arrendados, recibes la mitad del arriendo.</p></div>
   </div>
   <p style="margin:36px 0 0"><a class="pillb solid" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Escríbenos por Instagram ↗</a></p>
+</div></section>
+
+<section class="band guarda" id="guarda"><div class="wrap">
+  <p class="up" style="margin:0 0 14px;font-size:12px;letter-spacing:.04em;opacity:.8">BoDeco Guarda</p>
+  <h2 class="big">¿Tienes un espacio que no usas?</h2>
+  <p class="lead">Guarda muebles de otros y genera ingresos. Tú pones el espacio, nosotros hacemos todo lo demás.</p>
+  <div class="steps">
+    <div class="step"><b>Pones el espacio</b><p>Una pieza que no usas, tu bodega o el garaje. Lo vamos a ver y lo medimos.</p></div>
+    <div class="step"><b>Nos encargamos del resto</b><p>Buscamos a quien guarde, hacemos el inventario con fotos, el seguro y el transporte. Coordinamos cada entrada y salida.</p></div>
+    <div class="step"><b>Ganas el 40%</b><p>Cada mes que tu espacio esté ocupado, recibes el 40% de lo que se paga, sin hacer nada más.</p></div>
+  </div>
+  <div class="gg">
+    <div class="gt">
+      <div class="h"><span>Tu espacio</span><span>Ganas al mes</span></div>
+      <div><span>Bodega de depto · 4 m²</span><b>$19.000</b></div>
+      <div><span>Pieza chica · 8 m² útiles</span><b>$38.000</b></div>
+      <div><span>Pieza grande · 10 m² útiles</span><b>$48.000</b></div>
+      <div><span>Garaje · 15 m²</span><b>$72.000</b></div>
+    </div>
+    <div class="gneed">
+      <span class="up">¿Necesitas guardar tus muebles?</span>
+      <h3>Más barato que una bodega, cerca de tu casa.</h3>
+      <p><b>$12.000</b> por m² al mes</p>
+      <p style="color:#76695e;margin:0 0 16px">Con inventario, fotos, seguro y transporte incluidos en la coordinación.</p>
+      <div style="border-top:1px solid #cbbdae;padding-top:14px"><span class="up">Disponible ahora · Lo Barnechea</span>
+      <p style="margin:8px 0 4px;font-size:17px">2 piezas de unos 10 m², con 8 m² útiles cada una</p>
+      <p style="color:#76695e;margin:0">Pieza completa: $96.000 al mes. También por m², si guardas menos.</p></div>
+    </div>
+  </div>
+  <p style="margin:36px 0 0"><a class="pillb solid" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Postula tu espacio por Instagram ↗</a></p>
 </div></section>
 
 <footer><div class="wrap"><span>BoDeco · Santiago · <a href="https://instagram.com/bodeco.cl" target="_blank" rel="noopener">@bodeco.cl</a></span><span>Fotos en uso y sobre blanco: referencia de cada marca</span></div></footer>
