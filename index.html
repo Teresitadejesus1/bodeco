@@ -183,7 +183,7 @@ h2.big{font-size:clamp(36px,5.4vw,68px)}
 .gneed .up{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#76695e}
 .gneed h3{font-weight:400;font-size:24px;letter-spacing:-.02em;margin:8px 0 10px;line-height:1.1}
 .gneed p{margin:0 0 8px;font-size:15px}
-.gneed b{font-weight:400;font-size:30px;letter-spacing:-.03em}
+.gneed b{font-weight:400;font-size:28px;letter-spacing:-.03em;display:block;margin:2px 0 4px}.gneed b small{font-size:14px;letter-spacing:0}.gopt{border-top:1px solid #cbbdae;padding:14px 0 4px}.gopt span{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#76695e}.gopt p{margin:0;font-size:14px;color:#4a3d34}
 @media(max-width:820px){.gg{grid-template-columns:1fr}.guarda .step+.step{border-color:rgba(243,236,227,.3)}}
 .owners{background:var(--brown);color:var(--cream)}
 .owners .steps,.owners .step+.step{border-color:rgba(243,236,227,.3)}
@@ -356,11 +356,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="gneed">
       <span class="up">¿Necesitas guardar tus muebles?</span>
       <h3>Más barato que una bodega, cerca de tu casa.</h3>
-      <p><b>$12.000</b> por m² al mes</p>
-      <p style="color:#76695e;margin:0 0 16px">Con inventario, fotos, seguro y transporte incluidos en la coordinación.</p>
-      <div style="border-top:1px solid #cbbdae;padding-top:14px"><span class="up">Disponible ahora · Lo Barnechea</span>
-      <p style="margin:8px 0 4px;font-size:17px">2 piezas de unos 10 m², con 8 m² útiles cada una</p>
-      <p style="color:#76695e;margin:0">Pieza completa: $96.000 al mes. También por m², si guardas menos.</p></div>
+      <div class="gopt"><span>Por pieza</span><b>$96.000 <small>al mes</small></b><p>Una pieza entera para ti. Caben los muebles de un depto de 2 dormitorios.</p></div>
+      <div class="gopt"><span>Por metro</span><b>$12.000 <small>el m² al mes</small></b><p>Pagas solo lo que ocupas. Un sillón y unas cajas (3 m²): $36.000 al mes.</p></div>
+      <p style="color:#76695e;margin:14px 0 0;font-size:14px">Piezas disponibles en Lo Barnechea. Inventario con fotos, seguro y transporte incluidos.</p>
     </div>
   </div>
   <p style="margin:36px 0 0"><a class="pillb solid" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Postula tu espacio por Instagram ↗</a></p>
