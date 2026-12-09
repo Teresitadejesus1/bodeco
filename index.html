@@ -64,7 +64,10 @@ h1.big{font-size:clamp(40px,min(9vw,11vh),124px);max-width:14ch}
 .notice{display:flex;flex-direction:column;gap:8px;max-width:340px;background:var(--cream);color:#2a1c15;padding:22px 26px;border-radius:14px;text-align:center;text-decoration:none}
 .notice .up{color:#6b5e53;font-size:12px}
 .notice .nt{font-size:20px;line-height:1.25}
-.hfoot{display:flex;justify-content:flex-end;margin-top:28px}
+.hfoot{display:flex;flex-direction:column;align-items:flex-end;gap:12px;margin-top:28px}
+.notice{transition:transform .2s}.notice:hover{transform:translateY(-2px)}
+.notice.ter{background:#9A4F31;color:#F3ECE3}.notice.ter .up{color:#F1D9CC}
+.notice.oli{background:#5F6B3A;color:#F3ECE3}.notice.oli .up{color:#E3E6D3}
 .hfoot div{max-width:300px;text-align:right}
 .hfoot p{margin:0 0 14px;font-size:15px;line-height:1.35}
 /* intro */
@@ -285,7 +288,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
   <div class="wrap hcopy">
     <div class="htitle"><p class="up">Arriendo de muebles · Santiago</p><h1 class="big">Arma tu depto, sin comprar muebles</h1><p class="hsub">Arrendamos los muebles que otros tienen guardados en bodega, por 6 meses o más.</p><a class="pillb acc" href="#muebles">Ver muebles</a></div>
-    <div class="hfoot"><a class="notice" href="#bodega"><span class="up">¿Tienes muebles guardados?</span><span class="nt">Arrienda tus muebles, desocupa tu bodega y genera ingresos.</span></a></div>
+    <div class="hfoot"><a class="notice ter" href="#bodega"><span class="up">¿Tienes muebles guardados?</span><span class="nt">Arrienda tus muebles, desocupa tu bodega y genera ingresos.</span></a><a class="notice oli" href="#guarda"><span class="up">¿Tienes un espacio?</span><span class="nt">Arriéndalo como bodega y genera ingresos.</span></a></div>
   </div>
 </section>
 
