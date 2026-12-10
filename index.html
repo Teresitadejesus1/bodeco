@@ -176,8 +176,8 @@ h2.big{font-size:clamp(36px,5.4vw,68px)}
 .fg{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
 .fm{padding-right:16px;border-right:1px solid var(--line)}
 .fs{padding-left:14px;display:flex;flex-direction:column;gap:10px}
-.main{position:relative;aspect-ratio:1/1;background:var(--bg);overflow:hidden}
-.main img{width:100%;height:100%;object-fit:cover}
+.main{position:relative;aspect-ratio:4/5;background:#EFE8DE;overflow:hidden}
+.main img{width:100%;height:100%;object-fit:contain}
 .main.white img{object-fit:contain;background:#fff;padding:7%}
 .arw{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(246,242,236,.92);color:#2a1c15;font-size:26px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 6px rgba(0,0,0,.15);padding-bottom:3px}
 .arw.prev{left:10px}.arw.next{right:10px}
@@ -328,7 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .fg{grid-template-columns:1fr}
 .fm{border-right:0;padding-right:0}
 .fs{padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line);gap:8px}
-.main{aspect-ratio:4/3}
+.main{aspect-ratio:4/5}
 .nm{margin:10px 0 8px}.nm h3{font-size:20px}
 .thumbs button{width:44px;height:44px}
 .desc{font-size:13px}
@@ -526,9 +526,9 @@ const ART={
  lava:`<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="86" rx="32" ry="3" fill="#000" opacity=".12"/><rect x="30" y="4" width="60" height="80" rx="5" fill="#ece8e1" stroke="#bcb3a6"/><path d="M30 18h60" stroke="#bcb3a6"/><circle cx="78" cy="11" r="3" fill="#8d8478"/><circle cx="60" cy="50" r="22" fill="#d5cfc5"/><circle cx="60" cy="50" r="15" fill="#8fa9b8"/></svg>`
 };
 const D=[
- {id:"chino",n:"Mueble chino rojo",tag:"Muebles",cat:"m",d:"Lacado rojo, con la placa redonda de bronce original. Dos puertas y repisas por dentro.",e:"Pieza única",dims:null,p:12000,y:11000,g:[["real-chino.jpg","Real"]]},
+ {id:"chino",n:"Mueble chino rojo",tag:"Muebles",cat:"m",d:"Lacado rojo, con la placa redonda de bronce original. Dos puertas y repisas por dentro.",e:"Pieza única",dims:null,p:12000,y:11000,g:[["real-chino.jpg","Real"],["chino-crema.jpg","Propuesta en crema"]]},
  {id:"refrilg",n:"Refrigerador LG No Frost",tag:"Electro",cat:"e",d:"Dos puertas, acero inoxidable, freezer arriba. Se entrega limpio y revisado.",e:"Casi nuevo",dims:null,p:13000,y:11920,g:[["real-refri-lg.jpg","Real"]]},
- {id:"camp",n:"Escritorio estilo campaña",tag:"Muebles",cat:"m",d:"Esquineros y manilla de bronce, cajón de madera. Ideal para un rincón de trabajo.",e:"Un cajón",dims:null,p:10000,y:9170,g:[["real-campana.jpg","Real"]]},
+ {id:"camp",n:"Escritorio estilo campaña",tag:"Muebles",cat:"m",d:"Esquineros y manilla de bronce, cajón de madera. Ideal para un rincón de trabajo.",e:"Un cajón",dims:null,p:10000,y:9170,g:[["camp-limpio.jpg","Real"],["real-campana.jpg","Detalle"]]},
  {id:"roble",n:"Escritorio de roble",tag:"Muebles",cat:"m",d:"Tres cajones sin tiradores, buena superficie para el computador.",e:"Home office",dims:null,p:10000,y:9170,g:[["real-roble.jpg","Real"]]},
  {id:"cama2",n:"Cama 2 plazas de madera",tag:"Muebles",cat:"m",d:"Estructura de madera con respaldo. Se arrienda sin colchón.",e:"Sin colchón",dims:null,p:12000,y:11000,g:[["real-cama-2p.jpg","Real"]]},
  {id:"camagris",n:"Cama 1 plaza con respaldo",tag:"Muebles",cat:"m",d:"Base tapizada con respaldo capitoné gris. Se arrienda sin colchón.",e:"Sin colchón",dims:null,p:8000,y:7330,g:[["real-cama-gris.jpg","Real"]]},
@@ -536,6 +536,12 @@ const D=[
  {id:"mesarect",n:"Mesa de comedor para 4",tag:"Muebles",cat:"m",d:"Madera clara, pie central con patas torneadas.",e:"Para 4 personas",dims:null,p:8000,y:7330,g:[["real-mesa-rect.jpg","Real"]]},
  {id:"mcentro",n:"Mesa de centro",tag:"Muebles",cat:"m",d:"Dos niveles, con repisa abajo para revistas o canastos.",e:"Para el living",dims:null,p:6000,y:5500,g:[["real-mesa-centro.jpg","Real"]]},
  {id:"sillgris",n:"Par de sillones grises",tag:"Muebles",cat:"m",d:"Una bergère de orejas con patas de madera oscura y un sillón tipo club, ambos tapizados en lino gris con tachas.",e:"Se arriendan juntos",dims:null,p:14000,y:12900,g:[["real-sillones-grises.jpg","Real"],["real-bergere-gris.jpg","Detalle"]]},
+ {id:"hairpin",n:"Mesa con patas hairpin",tag:"Muebles",cat:"m",d:"Patas de acero tipo hairpin y cubierta nueva de madera tono roble. Sirve de comedor chico o escritorio.",e:"Se entrega restaurada",dims:null,p:10000,y:9170,g:[["hairpin-rest.jpg","Así queda restaurada"],["hairpin-real.jpg","Hoy"]]},
+ {id:"ovalada",n:"Mesa ovalada bistró",tag:"Muebles",cat:"m",d:"Mesa de madera para 4, con base torneada en chocolate y cubierta tono roble miel.",e:"Se entrega restaurada",dims:null,p:10000,y:9170,g:[["ovalada-rest.jpg","Así queda restaurada"],["ovalada-real.jpg","Hoy"]]},
+ {id:"sofa3",n:"Sofá de 3 cuerpos",tag:"Muebles",cat:"m",d:"Sofá amplio de brazos curvos con paneles de madera. Se retapiza a elección: felpa verde oliva o tipo cuero coñac.",e:"Se entrega retapizado",dims:null,p:30000,y:27500,g:[["sofa3-verde.jpg","Así queda en verde"],["sofa3-cuero.jpg","Así queda en cuero"],["sofa3-real.jpg","Hoy"]]},
+ {id:"curvo",n:"Sofá curvo de 2 cuerpos",tag:"Muebles",cat:"m",d:"Sofá de líneas redondas, cómodo y profundo. Se entrega retapizado y con espuma nueva.",e:"Se entrega retapizado",dims:null,p:25000,y:22900,g:[["curvo-rest.jpg","Así queda retapizado"],["curvo-real.jpg","Hoy"]]},
+ {id:"divan",n:"Diván",tag:"Muebles",cat:"m",d:"Diván de un brazo, ideal para living o dormitorio. Se entrega retapizado en verde.",e:"Se entrega retapizado",dims:null,p:18000,y:16500,g:[["divan-rest.jpg","Así queda retapizado"],["divan-real.jpg","Hoy"]]},
+ {id:"sillacrom",n:"Set de 4 sillas cromadas",tag:"Muebles",cat:"m",d:"Sillas de estructura cromada tipo cantilever, retapizadas en felpa verde oscuro.",e:"Set de 4",dims:null,p:22000,y:20170,g:[["silla-rest.jpg","Así quedan retapizadas"],["silla-real.jpg","Hoy"]]},
  {id:"velador",n:"Velador crema",tag:"Muebles",cat:"m",d:"Estilo sueco, patas rectas y un cajón.",e:"Un cajón",dims:null,p:6000,y:5500,g:[["real-velador.jpg","Real"]]},
  {id:"parrilla",n:"Parrilla a gas 3 quemadores",tag:"Terraza",cat:"t",d:"Con bandejas laterales y ruedas. Se entrega limpia y sin balón de gas.",e:"Precio referencial",dims:null,p:12000,y:10200,g:[["@parrilla","En uso"],["@parrilla","Sobre blanco"],[null,"Real"]]},
  {id:"lterraza",n:"Living de terraza 4 personas",tag:"Terraza",cat:"t",d:"Sofá, dos sillones y mesa de centro para exterior.",e:"Precio referencial",dims:null,p:12000,y:0,g:[["@lterraza","En uso"],["@lterraza","Sobre blanco"],[null,"Real"]]},
