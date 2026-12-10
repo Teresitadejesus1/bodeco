@@ -283,6 +283,8 @@ h2.big{font-size:clamp(36px,5.4vw,68px)}
 .owners .steps,.owners .step+.step{border-color:rgba(243,236,227,.3)}
 .owners .lead{font-size:18px;max-width:40ch;margin:22px 0 0}
 footer{border-top:1px solid var(--line)}
+.mlink{display:inline-block;margin:12px 0 0 16px;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.8}
+@media(max-width:640px){.mlink{display:block;margin:14px 0 0}}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
 .float{position:fixed;right:18px;bottom:18px;z-index:10;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:opacity .2s}
 .float.away{opacity:0;pointer-events:none}
@@ -445,7 +447,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="step"><b>Los publicamos</b><p>Les ponemos precio, los mostramos y respondemos a los interesados.</p></div>
     <div class="step"><b>Generas ingresos</b><p>Cada mes que tus muebles estén arrendados, recibes el 40% del arriendo.</p></div>
   </div>
-  <p style="margin:36px 0 0"><a class="pillb ter" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Escríbenos por Instagram ↗</a></p>
+  <p style="margin:36px 0 0"><a class="pillb ter" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Escríbenos por Instagram ↗</a> <a class="mlink" href="mailto:info@bodeco.cl?subject=Quiero%20postular%20mis%20muebles">o escríbenos a info@bodeco.cl</a></p>
 </div></section>
 
 <section class="band guarda" id="guarda"><div class="wrap">
@@ -473,7 +475,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <p style="color:#76695e;margin:14px 0 0;font-size:14px">Primer espacio disponible en Pedro de Valdivia Norte, Providencia. Inventario con fotos, seguro y transporte incluidos.</p>
     </div>
   </div>
-  <p style="margin:36px 0 0"><a class="pillb oli" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Postula tu espacio por Instagram ↗</a></p>
+  <p style="margin:36px 0 0"><a class="pillb oli" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Postula tu espacio por Instagram ↗</a> <a class="mlink" href="mailto:info@bodeco.cl?subject=Quiero%20postular%20mi%20espacio">o escríbenos a info@bodeco.cl</a></p>
 </div></section>
 
 <section class="band" id="empresas" style="background:var(--paper)"><div class="wrap">
@@ -483,11 +485,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <article class="bz"><span class="k">Empresas y cowork</span><h3>Oficinas</h3><p>Arma una oficina, una sala de reuniones o un espacio temporal con muebles con personalidad, por el tiempo que la necesites.</p></article>
     <article class="bz"><span class="k">Fotografía, video y eventos</span><h3>Producciones</h3><p>Arrienda muebles y objetos por días para sesiones de fotos, rodajes, vitrinas o eventos. Los llevamos y los retiramos.</p></article>
   </div>
-  <p style="margin:32px 0 0"><a class="pillb ink" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Cotiza por Instagram ↗</a></p>
+  <p style="margin:32px 0 0"><a class="pillb ink" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Cotiza por Instagram ↗</a> <a class="mlink" href="mailto:info@bodeco.cl?subject=Cotizaci%C3%B3n%20para%20empresa">o escríbenos a info@bodeco.cl</a></p>
 </div></section>
 
 
-<footer><div class="wrap"><span>BoDeco · Santiago · <a href="https://instagram.com/bodeco.cl" target="_blank" rel="noopener">@bodeco.cl</a></span><span>Fotos en uso y sobre blanco: referencia de cada marca</span></div></footer>
+<footer><div class="wrap"><span>BoDeco · Santiago · <a href="https://instagram.com/bodeco.cl" target="_blank" rel="noopener">Instagram @bodeco.cl</a> · <a href="mailto:info@bodeco.cl">info@bodeco.cl</a></span><span>Fotos en uso y sobre blanco: referencia de cada marca</span></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto del mueble"><img id="lbImg" alt=""><button type="button" class="x" id="lbX" aria-label="Cerrar">×</button><button type="button" class="lp" id="lbP" aria-label="Foto anterior">‹</button><button type="button" class="ln" id="lbN" aria-label="Foto siguiente">›</button><p id="lbCap"></p></div>
 <button class="pillb acc float away" id="floatBtn" type="button" data-open-lists>Mis listas · <span id="favCount">0</span></button>
