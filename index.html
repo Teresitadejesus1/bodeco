@@ -64,8 +64,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hcopy{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(24px,5vw,56px) 32px}
 .hcopy .up{margin:0 0 10px;opacity:.9}
 h1.big{font-size:clamp(40px,min(9vw,11vh),124px);max-width:14ch}
+h1.hh{text-transform:none;font-weight:200;letter-spacing:-.035em;line-height:1.02;max-width:none;text-wrap:balance}
+h1.hh em{font-style:normal;font-weight:400}
 .htitle{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.hsub{margin:0;max-width:640px;font-size:clamp(20px,2.3vw,30px);font-weight:200;line-height:1.3;letter-spacing:0;border-top:1px solid rgba(255,255,255,.7);padding-top:18px}
+.hsub{margin:0;max-width:640px;font-size:clamp(20px,2.3vw,30px);font-weight:200;line-height:1.3;letter-spacing:0;text-shadow:0 1px 12px rgba(0,0,0,.25);border-top:1px solid rgba(255,255,255,.7);padding-top:18px}
 .notice{display:flex;flex-direction:column;gap:8px;max-width:340px;background:var(--cream);color:#2a1c15;padding:22px 26px;border-radius:14px;text-align:center;text-decoration:none}
 .notice .up{color:#6b5e53;font-size:12px}
 .notice .nt{font-size:18px;line-height:1.25}
@@ -281,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .newl input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:none;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;font-size:14px}
 .toast.on{opacity:1}
-@media(min-width:900px){.hcopy{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:end;gap:40px}.hfoot{margin:0}h1.big{font-size:clamp(44px,min(6.4vw,11.5vh),104px)}}
+@media(min-width:900px){.hcopy{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:end;gap:40px}.hfoot{margin:0}h1.big{font-size:clamp(44px,min(6.4vw,11.5vh),104px)}h1.hh{font-size:clamp(44px,min(5.2vw,10vh),84px)}}
 .ficha{padding:14px 14px 16px}
 .ft{margin-bottom:8px}.ft .logo{font-size:20px}.ft .logo sup{font-size:12px}
 .fg{grid-template-columns:1fr}
@@ -322,7 +324,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     </nav>
   </div>
   <div class="wrap hcopy">
-    <div class="htitle"><p class="up">Arriendo de muebles · Santiago</p><h1 class="big">Lo que a uno le sobra, a otro le falta</h1><p class="hsub">BoDeco junta los muebles que están guardados con las casas que los necesitan por un tiempo. Uno deja de pagar bodega y gana plata. El otro arrienda en vez de comprar muebles que después tendría que vender.</p><a class="pillb acc" href="#muebles">Ver muebles</a></div>
+    <div class="htitle"><p class="up">Arriendo de muebles · Santiago</p><h1 class="big hh">Lo que a uno le sobra,<br><em>a otro le falta.</em></h1><p class="hsub">BoDeco junta los muebles que están guardados con las casas que los necesitan por un tiempo. Uno deja de pagar bodega y gana plata. El otro arrienda en vez de comprar muebles que después tendría que vender.</p><a class="pillb acc" href="#muebles">Ver muebles</a></div>
     <div class="hfoot"><a class="notice mos" href="#muebles"><span class="up">¿Te mudas por un tiempo?</span><span class="nt">Arrienda los muebles por el tiempo que te quedes. Cuando te vas, los devuelves.</span></a><a class="notice ter" href="#bodega"><span class="up">¿Tienes muebles guardados?</span><span class="nt">Arriéndalos, desocupa tu bodega y genera ingresos.</span></a><a class="notice oli" href="#guarda"><span class="up">¿Tienes un espacio vacío?</span><span class="nt">Arriéndalo como bodega y genera ingresos.</span></a></div>
   </div>
 </section>
