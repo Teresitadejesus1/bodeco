@@ -63,9 +63,11 @@ h1.big{font-size:clamp(40px,min(9vw,11vh),124px);max-width:14ch}
 .hsub{margin:0;max-width:640px;font-size:clamp(20px,2.3vw,30px);line-height:1.25;letter-spacing:-.01em;border-top:1px solid rgba(255,255,255,.7);padding-top:18px}
 .notice{display:flex;flex-direction:column;gap:8px;max-width:340px;background:var(--cream);color:#2a1c15;padding:22px 26px;border-radius:14px;text-align:center;text-decoration:none}
 .notice .up{color:#6b5e53;font-size:12px}
-.notice .nt{font-size:20px;line-height:1.25}
+.notice .nt{font-size:18px;line-height:1.25}
+.hfoot .notice{padding:16px 22px}
 .hfoot{display:flex;flex-direction:column;align-items:flex-end;gap:12px;margin-top:28px}
 .notice{transition:transform .2s}.notice:hover{transform:translateY(-2px)}
+.notice.mos{background:#D9A521;color:#2a1c15}.notice.mos .up{color:#4A2E22}
 .notice.ter{background:#9A4F31;color:#F3ECE3}.notice.ter .up{color:#F1D9CC}
 .notice.oli{background:#5F6B3A;color:#F3ECE3}.notice.oli .up{color:#E3E6D3}
 .hfoot div{max-width:300px;text-align:right}
@@ -85,6 +87,31 @@ h1.big{font-size:clamp(40px,min(9vw,11vh),124px);max-width:14ch}
 .stat.dark{background:var(--brown);color:var(--cream);justify-content:space-between;border-color:var(--brown)}
 .stat.dark span{font-size:17px;max-width:20ch}
 .stat.dark a{font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.idea{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ic{border-radius:16px;padding:28px 26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.ic .k{font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.ic h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.ic p{margin:0 0 8px;font-size:15px;line-height:1.45;flex:1}
+.ic.mos{background:#F3E2B3;color:#2a1c15}
+.ic.ter{background:#EED7CB;color:#2a1c15}
+.ic.oli{background:#DFE2CC;color:#2a1c15}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);margin-top:clamp(40px,6vw,72px);padding-top:32px;border-top:1px solid var(--line)}
+.why .k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.why h3{margin:10px 0;font-size:clamp(28px,3.2vw,40px);font-weight:400;letter-spacing:-.03em;line-height:1.05}
+.why p{margin:0;color:var(--mute);max-width:36ch}
+.math{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.math li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.math b{font-weight:400;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.math .loss{color:#9A4F31}.math .loss b{font-size:28px}
+.why .note2{grid-column:2;margin:0;color:var(--ink);font-size:16px}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(32px,5vw,56px)}
+.stats3 .stat{min-height:170px}.stats3 .stat+.stat{border-left:1px solid var(--line)}.stats3 .stat:nth-child(odd){border-right:0}
+.biz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.bz{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.bz .k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.bz h3{margin:0;font-size:24px;font-weight:400;letter-spacing:-.02em}
+.bz p{margin:0;font-size:15px;line-height:1.45}
+@media(max-width:820px){.idea,.biz,.stats3{grid-template-columns:1fr}.why{grid-template-columns:1fr}.why .note2{grid-column:auto}.stats3 .stat+.stat{border-left:0}}
 /* catálogo */
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px;border-bottom:1px solid var(--line);padding-bottom:18px}
 h2.big{font-size:clamp(36px,5.4vw,68px)}
@@ -280,29 +307,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <a class="logo" href="#inicio">Bo<i>Deco</i></a>
     <nav>
       <a class="cta mos" href="#muebles">Muebles</a>
-      <a href="#como">Cómo funciona</a>
+      <a href="#idea">Cómo funciona</a>
       <a class="cta" href="#bodega">Tengo muebles en bodega</a>
       <a class="cta oli" href="#guarda">Tengo un espacio</a>
       <button type="button" data-open-lists>Mis listas</button>
     </nav>
   </div>
   <div class="wrap hcopy">
-    <div class="htitle"><p class="up">Arriendo de muebles · Santiago</p><h1 class="big">Arma tu depto, sin comprar muebles</h1><p class="hsub">Arrendamos los muebles que otros tienen guardados en bodega, por 6 meses o más.</p><a class="pillb acc" href="#muebles">Ver muebles</a></div>
-    <div class="hfoot"><a class="notice ter" href="#bodega"><span class="up">¿Tienes muebles guardados?</span><span class="nt">Arrienda tus muebles, desocupa tu bodega y genera ingresos.</span></a><a class="notice oli" href="#guarda"><span class="up">¿Tienes un espacio?</span><span class="nt">Arriéndalo como bodega y genera ingresos.</span></a></div>
+    <div class="htitle"><p class="up">Arriendo de muebles · Santiago</p><h1 class="big">Lo que a uno le sobra, a otro le falta</h1><p class="hsub">BoDeco junta los muebles que están guardados con las casas que los necesitan por un tiempo. Uno deja de pagar bodega, el otro no compra lo que va a dejar.</p><a class="pillb acc" href="#muebles">Ver muebles</a></div>
+    <div class="hfoot"><a class="notice mos" href="#muebles"><span class="up">¿Te mudas por un tiempo?</span><span class="nt">Arrienda tus muebles por meses y no compres lo que vas a dejar.</span></a><a class="notice ter" href="#bodega"><span class="up">¿Tienes muebles guardados?</span><span class="nt">Arriéndalos, desocupa tu bodega y genera ingresos.</span></a><a class="notice oli" href="#guarda"><span class="up">¿Tienes un espacio vacío?</span><span class="nt">Arriéndalo como bodega y genera ingresos.</span></a></div>
   </div>
 </section>
 
-<section class="band"><div class="wrap intro">
-  <div>
-    <div class="at"><span class="up">En</span><span class="big">BoDeco,</span></div>
-    <p class="rel">creemos que armar tu casa no debería obligarte a comprar todo de una. Hay muebles lindos esperando en bodegas y gente armando su depto sin saber cuánto se va a quedar. Nosotros los juntamos: arriendas lo que necesitas y, cuando te cambias, no cargas con nada.</p>
-    <img class="ph1" src="sitial-uso.jpg" alt="Sitial giratorio naranjo junto a una mesa de centro">
+<section class="band" id="idea"><div class="wrap">
+  <div class="head"><h2 class="big">La idea, en simple</h2><p class="up" style="margin:0">Tres formas de usar BoDeco</p></div>
+  <div class="idea">
+    <article class="ic mos"><span class="k">Si te mudas por un tiempo</span><h3>Arriendas, no compras</h3><p>Te vas a casar, haces un MBA, llegas de región o de otro país. Arriendas los muebles que necesitas por meses y, cuando te vas, los retiramos. Nada que vender, nada que guardar.</p><a class="pillb acc" href="#muebles">Ver muebles</a></article>
+    <article class="ic ter"><span class="k">Si tienes muebles guardados</span><h3>Dejas de pagar bodega</h3><p>Te cambiaste, te separaste o heredaste muebles que no usas. Los arrendamos por ti: dejas de pagar bodega y ganas la mitad de cada arriendo.</p><a class="pillb ter" href="#bodega">Arrendar mis muebles</a></article>
+    <article class="ic oli"><span class="k">Si tienes un espacio vacío</span><h3>Tu espacio genera plata</h3><p>Una pieza, una bodega o un garaje que no usas. Lo usamos para guardar muebles de otros, más barato y cerca de su casa. Ganas el 40% cada mes.</p><a class="pillb oli" href="#guarda">Ofrecer mi espacio</a></article>
   </div>
-  <div class="stats">
-    <div class="stat"><span class="k">Arriendo mínimo</span><b>6 meses</b><span>Arma tu depto sin comprar nada y con todo listo para vivir.</span></div>
+  <div class="why">
+    <div><span class="k">¿Por qué arrendar y no comprar?</span><h3>Comprar para un año sale caro</h3><p>El problema no es el precio del mueble, es lo que pierdes cuando te vas.</p></div>
+    <ol class="math">
+      <li><span>Compras un refri nuevo</span><b>$250.000</b></li>
+      <li><span>Lo usas un año y lo publicas en</span><b>$150.000</b></li>
+      <li><span>Terminas rematándolo en</span><b>$80.000</b></li>
+      <li class="loss"><span>Perdiste, más el cacho de publicar, negociar y entregarlo</span><b>$170.000</b></li>
+    </ol>
+    <p class="note2">Con BoDeco pagas solo los meses que lo usas. Cuando te vas, lo retiramos nosotros.</p>
+  </div>
+  <div class="stats3">
+    <div class="stat"><span class="k">Arriendo mínimo</span><b>6 meses</b><span>Con todo listo para vivir desde el primer día.</span></div>
     <div class="stat"><span class="k">Si arriendas por un año</span><b>Mes 12 gratis</b><span>Pagas 11 meses y el último va por nuestra cuenta.</span></div>
     <div class="stat"><span class="k">Garantía</span><b>1 mes</b><span>Se te devuelve completa cuando terminas el arriendo.</span></div>
-    <div class="stat dark"><span>No compres lo que vas a dejar. Arriéndalo.</span><a href="#muebles">Ver muebles ↗</a></div>
   </div>
 </div></section>
 
@@ -383,11 +420,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <h3>Más barato que una bodega, cerca de tu casa.</h3>
       <div class="gopt"><span>Por pieza</span><b>$96.000 <small>al mes</small></b><p>Una pieza entera para ti. Caben los muebles de un depto de 2 dormitorios.</p></div>
       <div class="gopt"><span>Por metro</span><b>$12.000 <small>el m² al mes</small></b><p>Pagas solo lo que ocupas. Un sillón y unas cajas (3 m²): $36.000 al mes.</p></div>
-      <p style="color:#76695e;margin:14px 0 0;font-size:14px">Piezas disponibles en Lo Barnechea. Inventario con fotos, seguro y transporte incluidos.</p>
+      <p style="color:#76695e;margin:14px 0 0;font-size:14px">Primer espacio disponible en Pedro de Valdivia Norte, Providencia. Inventario con fotos, seguro y transporte incluidos.</p>
     </div>
   </div>
   <p style="margin:36px 0 0"><a class="pillb oli" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Postula tu espacio por Instagram ↗</a></p>
 </div></section>
+
+<section class="band" id="empresas" style="background:var(--paper)"><div class="wrap">
+  <div class="head"><h2 class="big">También para empresas</h2><p class="up" style="margin:0">Por semanas, meses o días</p></div>
+  <div class="biz">
+    <article class="bz"><span class="k">Inmobiliarias</span><h3>Casas y deptos piloto</h3><p>Amobla el piloto mientras dura la venta y devuélvelo cuando termina, sin comprar muebles que después no sabes dónde dejar.</p></article>
+    <article class="bz"><span class="k">Empresas y cowork</span><h3>Oficinas</h3><p>Arma una oficina, una sala de reuniones o un espacio temporal con muebles con personalidad, por el tiempo que la necesites.</p></article>
+    <article class="bz"><span class="k">Fotografía, video y eventos</span><h3>Producciones</h3><p>Arrienda muebles y objetos por días para sesiones de fotos, rodajes, vitrinas o eventos. Los llevamos y los retiramos.</p></article>
+  </div>
+  <p style="margin:32px 0 0"><a class="pillb ink" href="https://ig.me/m/bodeco.cl" target="_blank" rel="noopener">Cotiza por Instagram ↗</a></p>
+</div></section>
+
 
 <footer><div class="wrap"><span>BoDeco · Santiago · <a href="https://instagram.com/bodeco.cl" target="_blank" rel="noopener">@bodeco.cl</a></span><span>Fotos en uso y sobre blanco: referencia de cada marca</span></div></footer>
 
