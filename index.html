@@ -108,8 +108,28 @@ h1.hh em{font-style:normal;font-weight:400}
 .why p{margin:0;color:#E2D5C7;max-width:30ch;font-size:17px;line-height:1.5;font-weight:300}
 .math{list-style:none;margin:0;padding:0;border-top:1px solid rgba(243,236,227,.22)}
 .math li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid rgba(243,236,227,.22);font-size:16px;font-weight:300}
-.math b{font-weight:200;font-size:28px;letter-spacing:-.02em;white-space:nowrap}
+.math b{flex-shrink:0;font-weight:200;font-size:28px;letter-spacing:-.02em;white-space:nowrap}
 .math .loss{color:#D9A521}.math .loss span{max-width:22ch}.math .loss b{font-size:36px;font-weight:300}
+.why .vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px)}
+.why .col{padding:clamp(18px,2.4vw,26px);border-radius:14px;border:1px solid rgba(243,236,227,.22);display:flex;flex-direction:column}
+.why .col.bd{background:#D9A521;color:#2a1c15;border-color:#D9A521}
+.why .col .t{font-size:12px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px;opacity:.85}
+.why .col .math{border-top-color:currentColor}
+.why .col .math li{border-bottom-color:rgba(127,110,95,.35);font-size:15px;padding:12px 0}
+.why .col .math b{font-size:22px}
+.why .tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
+.why .tot span{font-size:15px;font-weight:500}
+.why .tot b{font-size:clamp(32px,3.4vw,42px);font-weight:300;letter-spacing:-.02em}
+.why .col p.sm{max-width:none;font-size:14px;margin-top:10px;color:inherit;opacity:.85}
+.why .col.bd p.sm{color:#2a1c15}
+@media(max-width:700px){.why .vs{grid-template-columns:1fr}}
+.why{grid-template-columns:1fr!important;gap:clamp(22px,3vw,36px)!important}
+.why .wh{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,60px);align-items:end}
+.why .wh p{max-width:40ch}
+.why .wh h3{margin-bottom:0}
+.why .note2{grid-column:auto!important;margin:0!important;font-size:17px!important}
+@media(max-width:820px){.why .wh{grid-template-columns:1fr}}
+
 .why .note2{grid-column:2;margin:-8px 0 0;max-width:46ch;color:#F3ECE3;font-size:16px;max-width:none}
 .stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(32px,5vw,56px)}
 .stats3 .stat{min-height:170px}.stats3 .stat+.stat{border-left:1px solid var(--line)}.stats3 .stat:nth-child(odd){border-right:0}
@@ -337,14 +357,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <article class="ic oli"><span class="k">Tu espacio genera plata</span><h3>¿Tienes una pieza o bodega que no usas?</h3><p>Una pieza, una bodega o un garaje que no usas. Lo usamos para guardar muebles de otros, más barato y cerca de su casa. Ganas el 40% cada mes.</p><a class="pillb oli" href="#guarda">Ofrecer mi espacio</a></article>
   </div>
   <div class="why">
-    <div><span class="k">¿Por qué arrendar y no comprar?</span><h3>Comprar para un año sale caro</h3><p>El problema no es el precio del mueble, es lo que pierdes cuando te vas.</p></div>
-    <ol class="math">
-      <li><span>Compras un refri nuevo</span><b>$250.000</b></li>
-      <li><span>Lo usas un año y lo publicas en</span><b>$150.000</b></li>
-      <li><span>Terminas rematándolo en</span><b>$80.000</b></li>
-      <li class="loss"><span>Perdiste, más el cacho de publicar, negociar y entregarlo</span><b>$170.000</b></li>
-    </ol>
-    <p class="note2">Con BoDeco pagas solo los meses que lo usas. Cuando te vas, lo retiramos nosotros.</p>
+    <div class="wh"><div><span class="k">¿Por qué arrendar y no comprar?</span><h3>Comprar para un año sale caro</h3></div><p>Ejemplo: te vas a vivir un año a un depto y necesitas un refri. Mira lo que te cuesta de verdad en cada caso.</p></div>
+    <div class="vs">
+      <div class="col">
+        <span class="t">Si lo compras</span>
+        <ol class="math">
+          <li><span>Pagas un refri nuevo</span><b>$250.000</b></li>
+          <li><span>Al año te vas y lo vendes usado. Con suerte te dan</span><b>− $80.000</b></li>
+        </ol>
+        <div class="tot"><span>Te costó</span><b>$170.000</b></div>
+        <p class="sm">Y además tienes que publicarlo, negociar y coordinar que alguien lo venga a buscar.</p>
+      </div>
+      <div class="col bd">
+        <span class="t">Si lo arriendas en BoDeco</span>
+        <ol class="math">
+          <li><span>Pagas 11 meses de $13.000</span><b>$143.000</b></li>
+          <li><span>El mes 12 va gratis</span><b>$0</b></li>
+        </ol>
+        <div class="tot"><span>Te costó</span><b>$143.000</b></div>
+        <p class="sm">Cuando te vas, lo retiramos nosotros. No vendes nada.</p>
+      </div>
+    </div>
+    <p class="note2">Y si te quedas solo 6 meses, la diferencia es mayor: arrendado te cuesta $78.000; comprado igual terminas perdiendo cerca de $170.000.</p>
   </div>
   <div class="stats3">
     <div class="stat"><span class="k">Arriendo mínimo</span><b>6 meses</b><span>Con todo listo para vivir desde el primer día.</span></div>
