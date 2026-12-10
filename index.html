@@ -6,7 +6,7 @@
 <title>BoDeco</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Jost:wght@300&display=swap" rel="stylesheet">
 <style>
 /* VOICE estudio de interiorismo: calmo, editorial, con aire
    IDEA cada mueble como una ficha de catálogo de diseño, con medidas y tres fotos (en uso, sobre blanco, real)
@@ -43,6 +43,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero>*{position:relative}
 .hero>.wrap{width:100%}
 .top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:18px}
+.lg{font-family:'Jost',sans-serif;font-weight:300;letter-spacing:-.01em;white-space:nowrap;line-height:1;display:inline-block}
+.lg .o{display:inline-block;width:.5em;height:.5em;border:max(.05em,1.6px) solid currentColor;border-radius:50%;box-sizing:border-box;margin:0 .03em}
+.lg .d{position:relative;display:inline-block;width:.52em;height:.7em;border:max(.05em,1.6px) solid currentColor;border-radius:0 .26em .03em 0/0 .3em .03em 0;box-sizing:border-box;margin:0 .02em 0 .04em}
+.lg .d::after{content:"";position:absolute;right:.09em;top:56%;width:max(.065em,3px);height:max(.065em,3px);border-radius:50%;background:#A65A3A}
+.top .logo{font-size:34px}
 .logo{font-size:22px;text-decoration:none;letter-spacing:-.03em;font-weight:500}
 .logo i{font-style:normal;font-weight:300}
 .top nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -304,7 +309,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <section class="hero" id="inicio">
   <div class="topsp" id="topsp"></div>
   <div class="wrap top" id="topbar">
-    <a class="logo" href="#inicio">Bo<i>Deco</i></a>
+    <a class="logo" href="#inicio" aria-label="BoDeco, inicio"><span class="lg" role="img" aria-label="BoDeco">B<span class="o"></span><span class="d"></span>ec<span class="o"></span></span></a>
     <nav>
       <a class="cta mos" href="#muebles">Muebles</a>
       <a href="#idea">Cómo funciona</a>
@@ -533,7 +538,7 @@ const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTi
 const heart=`<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 
 const ficha=d=>{const i=view[d.id]||0;const side=d.inc?`<p class="lbl">Incluye</p><div class="pend" style="color:var(--ink)">${d.inc.map(esc).join("<br>")}</div>`:d.dims?`<p class="lbl">Medidas en cm</p><div class="dims">${d.dims.map(([v,k])=>`<b>${v}<sup>${k}</sup></b>`).join("")}</div>`:`<p class="lbl">Medidas</p><div class="pend">Por confirmar</div>`;
-return`<article class="ficha"><div class="ft"><span class="logo">Bo<i>Deco</i><sup>✳</sup></span><span class="up">${esc(d.tag)}</span></div><div class="fg"><div class="fm"><div class="main${d.g[i][1]==="Sobre blanco"?" white":""}" id="main-${d.id}">${mainHtml(d,i)}<button type="button" class="arw prev" data-nav="${d.id}:-1" aria-label="Foto anterior">‹</button><button type="button" class="arw next" data-nav="${d.id}:1" aria-label="Foto siguiente">›</button></div><div class="nm"><h3>${esc(d.n)}</h3><span class="up">Disponible</span></div><div class="fb"><span class="det">${esc(d.e)}</span><div class="thumbs">${d.g.map((g,j)=>`<button type="button" data-show="${d.id}:${j}" aria-current="${i===j}" aria-label="Ver foto ${g[1].toLowerCase()}">${thumbHtml(g)}</button>`).join("")}</div></div></div><div class="fs"><p class="desc">${esc(d.d)}</p>${side}<div class="pr"><b>${clp(d.p)} <small>al mes</small></b><div class="pl"><span>6 meses</span><span>${clp(d.p*6)}</span></div><div class="pl"><span>12 meses</span><span><s>${clp(d.p*12)}</s> <strong>${clp(d.p*11)}</strong></span></div><div class="pl"><span></span><span class="gift">el último mes gratis</span></div></div><button class="save" type="button" data-fav="${d.id}" aria-pressed="${inAny(d.id)}">${inAny(d.id)?"Guardado":"Guardar"} ${heart}</button></div></div></article>`};
+return`<article class="ficha"><div class="ft"><span class="logo"><span class="lg" role="img" aria-label="BoDeco">B<span class="o"></span><span class="d"></span>ec<span class="o"></span></span></span><span class="up">${esc(d.tag)}</span></div><div class="fg"><div class="fm"><div class="main${d.g[i][1]==="Sobre blanco"?" white":""}" id="main-${d.id}">${mainHtml(d,i)}<button type="button" class="arw prev" data-nav="${d.id}:-1" aria-label="Foto anterior">‹</button><button type="button" class="arw next" data-nav="${d.id}:1" aria-label="Foto siguiente">›</button></div><div class="nm"><h3>${esc(d.n)}</h3><span class="up">Disponible</span></div><div class="fb"><span class="det">${esc(d.e)}</span><div class="thumbs">${d.g.map((g,j)=>`<button type="button" data-show="${d.id}:${j}" aria-current="${i===j}" aria-label="Ver foto ${g[1].toLowerCase()}">${thumbHtml(g)}</button>`).join("")}</div></div></div><div class="fs"><p class="desc">${esc(d.d)}</p>${side}<div class="pr"><b>${clp(d.p)} <small>al mes</small></b><div class="pl"><span>6 meses</span><span>${clp(d.p*6)}</span></div><div class="pl"><span>12 meses</span><span><s>${clp(d.p*12)}</s> <strong>${clp(d.p*11)}</strong></span></div><div class="pl"><span></span><span class="gift">el último mes gratis</span></div></div><button class="save" type="button" data-fav="${d.id}" aria-pressed="${inAny(d.id)}">${inAny(d.id)?"Guardado":"Guardar"} ${heart}</button></div></div></article>`};
 let F="all";
 const renderGrid=()=>{$("grid").innerHTML=D.filter(d=>F==="all"||(d.cat||"m")===F).map(ficha).join("")};
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;F=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGrid()});
