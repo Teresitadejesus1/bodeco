@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BoDeco</title>
+<title>BoDeco · Arma tu depto, sin comprar muebles</title>
+<meta name="description" content="Arrienda muebles lindos por el tiempo que vivas ahí. Cuando te vas, los vamos a buscar. Y si tienes muebles guardados, arriéndalos con nosotros. Santiago.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bodeco.cl/">
+<meta property="og:title" content="BoDeco · Arma tu depto, sin comprar muebles">
+<meta property="og:description" content="Arrienda muebles por el tiempo que vivas ahí. Cuando te vas, los vamos a buscar.">
+<meta property="og:image" content="https://bodeco.cl/og-bodeco.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Jost:wght@300&display=swap" rel="stylesheet">
@@ -375,7 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="head"><h2 class="big">La idea, en simple</h2><p class="up" style="margin:0">Tres formas de usar BoDeco</p></div>
   <div class="idea">
     <article class="ic mos"><span class="k">Arriendas, no compras</span><h3>¿Te cambias de casa y no sabes cuánto te vas a quedar?</h3><p>Te vas a casar, haces un MBA, llegas de región o de otro país. Arriendas los muebles que necesitas por meses y, cuando te vas, los retiramos. Nada que vender, nada que guardar.</p><a class="pillb acc" href="#muebles">Ver muebles</a></article>
-    <article class="ic ter"><span class="k">Dejas de pagar bodega</span><h3>¿Tienes muebles guardados que no usas?</h3><p>Te cambiaste, te separaste o heredaste muebles que no usas. Los arrendamos por ti: dejas de pagar bodega y ganas la mitad de cada arriendo.</p><a class="pillb ter" href="#bodega">Arrendar mis muebles</a></article>
+    <article class="ic ter"><span class="k">Dejas de pagar bodega</span><h3>¿Tienes muebles guardados que no usas?</h3><p>Te cambiaste, te separaste o heredaste muebles que no usas. Los arrendamos por ti: dejas de pagar bodega y ganas el 40% de cada arriendo.</p><a class="pillb ter" href="#bodega">Arrendar mis muebles</a></article>
     <article class="ic oli"><span class="k">Tu espacio genera plata</span><h3>¿Tienes una pieza o bodega que no usas?</h3><p>Una pieza, una bodega o un garaje que no usas. Lo usamos para guardar muebles de otros, más barato y cerca de su casa. Ganas el 40% cada mes.</p><a class="pillb oli" href="#guarda">Ofrecer mi espacio</a></article>
   </div>
   <div class="why2">
@@ -416,7 +425,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="cin">
       <p class="q">¿Qué cosas les quedan repetidas al juntarse?</p><div class="pick" id="pickB"></div>
       <p class="q">¿Por cuánto tiempo lo arriendas?</p><div class="seg" id="segB"><button type="button" data-m="6" aria-pressed="false">6 meses</button><button type="button" data-m="12" aria-pressed="true">12 meses</button></div>
-      <p class="note" style="margin-top:14px">Precios referenciales por tipo de mueble. Recibes la mitad del arriendo, los meses que esté arrendado.</p>
+      <p class="note" style="margin-top:14px">Precios referenciales por tipo de mueble. Recibes el 40% del arriendo, los meses que esté arrendado.</p>
     </div>
     <div class="cout" style="background:#2c4a3b" aria-live="polite" id="outB"></div>
   </div>
@@ -424,7 +433,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="cin">
       <p class="q">¿De qué tamaño es tu bodega?</p><div class="pick" id="pickC"></div>
       <p class="q">¿Cuánto pagas hoy al mes?</p><div class="money"><span>$</span><input id="payC" type="number" inputmode="numeric" min="0" step="1000" aria-label="Cuánto pagas al mes por tu bodega"></div>
-      <p class="note" style="margin-top:14px">Precio de mercado según bodegas self storage en Santiago (diciembre 2026). Si pagas otro monto, cámbialo. La ganancia supone que todo lo guardado se arrienda por 6 meses o más, con tu 50%.</p>
+      <p class="note" style="margin-top:14px">Precio de mercado según bodegas self storage en Santiago (diciembre 2026). Si pagas otro monto, cámbialo. La ganancia supone que todo lo guardado se arrienda por 6 meses o más, con tu 40%.</p>
     </div>
     <div class="cout" style="background:#3d2418" aria-live="polite" id="outC"></div>
   </div>
@@ -645,7 +654,7 @@ const drawA=()=>{
 const drawB=()=>{
   $("pickB").innerHTML=DUP.map(([n,p],i)=>`<button type="button" data-b="${i}" aria-pressed="${CB.sel.has(i)}">${n}<span>${clp(p)}</span></button>`).join("");
   document.querySelectorAll("#segB button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===CB.m));
-  const mes=[...CB.sel].reduce((a,i)=>a+DUP[i][1]*(CB.m===12?11/12:1),0)/2;const m=Math.round(mes/100)*100;
+  const mes=[...CB.sel].reduce((a,i)=>a+DUP[i][1]*(CB.m===12?11/12:1),0)*0.4;const m=Math.round(mes/100)*100;
   $("outB").innerHTML=CB.sel.size?`<p class="k">Ganarías aprox.</p><p class="r">${clp(m)} <small>al mes</small></p><p>${clp(m*CB.m)} en ${CB.m} meses, por cosas que hoy estarían repetidas o guardadas.</p><hr><p>Se van a vivir juntos y no tienen que elegir qué vender: lo repetido lo arrendamos y siguen siendo sus cosas.</p>`:`<p>Elige lo que les queda repetido para ver cuánto podrías ganar.</p>`;
 };
 $("pickA").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;CA.id=b.dataset.a;drawA()});
@@ -661,7 +670,7 @@ const CC={i:1,pay:90000};
 const drawC=()=>{
   $("pickC").innerHTML=BOD.map(([n,p,d],i)=>`<button type="button" data-c="${i}" aria-pressed="${CC.i===i}">${n}<span>${clp(p)}</span></button>`).join("");
   if(document.activeElement!==$("payC"))$("payC").value=CC.pay;
-  const [n,p,d,r]=BOD[CC.i];const gana=Math.round(r/2/100)*100;const ahorro=CC.pay;const tot=ahorro+gana;
+  const [n,p,d,r]=BOD[CC.i];const gana=Math.round(r*0.4/100)*100;const ahorro=CC.pay;const tot=ahorro+gana;
   $("outC").innerHTML=`<p class="k">Dejas de pagar</p><p class="r">${clp(ahorro)} <small>al mes</small></p><p>Lo que hoy pagas por una bodega de ${n}: ${d.toLowerCase()}.</p><hr><p>Y además ganas aprox. <b>${clp(gana)} al mes</b> arrendando lo que tenías guardado.</p><p style="font-size:20px">A tu favor: <b>${clp(tot)} al mes</b>, ${clp(tot*12)} en un año.</p>`;
 };
 $("pickC").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;CC.i=+b.dataset.c;CC.pay=BOD[CC.i][1];drawC()});
