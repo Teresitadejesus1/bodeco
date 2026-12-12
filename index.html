@@ -374,6 +374,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .faq details[open] summary:after{content:"–"}
 .faq details p{margin:0 0 20px;font-size:16px;line-height:1.55;max-width:64ch}
 @media(max-width:820px){.biz{grid-template-columns:1fr}.dia .step+.step{border-color:rgba(42,28,21,.25)}}
+.mt{display:none}
+@media(max-width:700px){
+.top{gap:0;padding-block:14px;flex-wrap:wrap}
+.top .logo{font-size:28px}
+.mt{display:inline-flex;margin-left:auto;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(25,17,12,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:inherit;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.top nav{display:none!important}
+.top.open nav{display:flex!important;flex-direction:column;align-items:stretch;flex-wrap:nowrap;overflow:visible;width:100%;gap:8px;margin:14px 0 6px;padding:0}
+.top.open nav a,.top.open nav button{justify-content:center;min-height:46px;font-size:13px;padding:0 18px;width:100%}
+.top.open{background:rgba(61,36,24,.97);box-shadow:0 0 0 100vmax rgba(61,36,24,.97);clip-path:inset(0 -100vmax);color:#fff;z-index:61}
+.top.open:not(.stuck){position:relative}
+.top.stuck.open{max-height:100vh;overflow-y:auto}
+section,[id]{scroll-margin-top:72px}
+.top.stuck{padding-block:8px}
+.top.stuck .logo{font-size:24px}
+.top.stuck .mt{min-height:36px;background:rgba(255,255,255,.08)}
+}
 </style>
 </head>
 <body>
@@ -381,7 +397,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="topsp" id="topsp"></div>
   <div class="wrap top" id="topbar">
     <a class="logo" href="#inicio" aria-label="BoDeco, inicio"><span class="lg" role="img" aria-label="BoDeco">Bo<span class="d"></span>eco</span></a>
-    <nav>
+    <button type="button" class="mt" id="mt" aria-expanded="false" aria-controls="mnav"><span>Menú</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <nav id="mnav">
       <a class="cta mos" href="#muebles">Muebles</a>
       <a href="#idea">Cómo funciona</a>
       <a class="cta" href="#bodega">Tengo muebles en bodega</a>
@@ -562,15 +579,21 @@ const ART={
 const D=[
  {id:"sillgris",n:"Par de sillones grises",tag:"Muebles",cat:"m",d:"Una bergère de orejas con patas de madera oscura y un sillón tipo club, ambos tapizados en lino gris con tachas.",e:"Se arriendan juntos",dims:null,p:14000,y:12900,g:[["real-sillones-grises.jpg","Real"]]},
  {id:"sofalino",n:"Sofá de lino de 2 metros",tag:"Muebles",cat:"m",d:"Funda de lino crudo con caída suelta, brazos redondeados y cojines sueltos. Cómodo y profundo.",e:"Funda de lino",dims:[["200","largo"]],p:28000,y:25700,g:[["sofalino.jpg","En uso"]]},
-{id:"hairpin",n:"Mesa con patas hairpin",tag:"Muebles",cat:"m",d:"Patas de acero tipo hairpin y cubierta nueva de madera tono roble. Sirve de comedor chico o escritorio.",e:"Se entrega restaurada",dims:null,p:10000,y:9170,g:[["hairpin-rest.jpg","Así queda restaurada"]]},
+{id:"hairpin",n:"Mesa con patas hairpin",tag:"Muebles",cat:"m",d:"Patas de acero tipo hairpin y cubierta de madera tono roble. Sirve de comedor chico o escritorio.",e:"Lista para usar",dims:null,p:10000,y:9170,g:[["hairpin-rest.jpg","En uso"]]},
  {id:"mesabar",n:"Mesa alta con 4 pisos",tag:"Muebles",cat:"m",d:"Mesa alta de madera con estructura de fierro negro y cuatro pisos de fierro con cojín negro. Para la cocina, un comedor chico o la terraza.",e:"Se arrienda el set",dims:null,p:15000,y:13800,g:[["mesabar-real.jpg","Real"]]},
 {id:"mesagota",n:"Mesa de centro orgánica",tag:"Muebles",cat:"m",d:"Cubierta de pino natural en forma de gota, patas abiertas y repisa abajo para libros o revistas.",e:"Para el living",dims:null,p:6000,y:5500,g:[["mesagota.jpg","En uso"]]},
+{id:"sillongris",n:"Sillón gris de 2 cuerpos",tag:"Muebles",cat:"m",d:"Tela gris topo tipo lino, brazos rectos, dos cojines sueltos en el respaldo y patas de madera clara.",e:"Listo para usar",dims:null,p:15000,y:13800,g:[["sillongris.jpg","En uso"]]},
+{id:"sillasbistro",n:"Set de 4 sillas bistró",tag:"Muebles",cat:"m",d:"Sillas de madera de roble con respaldo en cruz de fierro negro y asiento de rejilla. Clásicas de comedor.",e:"Set de 4",dims:null,p:16000,y:14700,g:[["sillasbistro.jpg","En uso"]]},
+{id:"yute",n:"Alfombra de yute con rombos",tag:"Muebles",cat:"m",d:"Yute natural tejido grueso, con rombos en relieve de cordón trenzado. Da calidez a cualquier living.",e:"Yute natural",dims:null,p:10000,y:9200,g:[["yute.jpg","En uso"]]},
+{id:"sitial2",n:"Par de sitiales de teca",tag:"Muebles",cat:"m",d:"Dos sitiales de madera de teca con respaldo curvo de listones, brazos curvos y asiento de listones. Se arriendan juntos.",e:"Se arriendan juntos",dims:null,p:12000,y:11000,g:[["sitiales.jpg","En uso"]]},
+{id:"velador2",n:"Par de veladores crema",tag:"Muebles",cat:"m",d:"Dos veladores altos en crema envejecido, con cubierta de madera, un cajón y puerta de persiana. Para los dos lados de la cama.",e:"Se arriendan juntos",dims:null,p:8000,y:7300,g:[["veladores.jpg","En uso"]]},
+{id:"mesita2",n:"Par de mesitas nido",tag:"Muebles",cat:"m",d:"Dos mesitas redondas con cubierta tipo piedra gris y patas de madera, una más alta y otra más baja. Se usan juntas o separadas.",e:"Se arriendan juntas",dims:null,p:6000,y:5500,g:[["mesitas.jpg","En uso"]]},
 {id:"poufpar",n:"Par de poufs grises",tag:"Muebles",cat:"m",d:"Dos poufs distintos que se arriendan juntos: uno alto en tejido gris fino y uno bajo y ancho en bouclé gris claro, ambos con botón al centro. Sirven de asiento extra, apoyapiés o mesa auxiliar.",e:"Se arriendan juntos",dims:null,p:8000,y:7300,g:[["poufs-par.jpg","En uso"]]},
-{id:"divan",n:"Diván",tag:"Muebles",cat:"m",d:"Diván de un brazo, ideal para living o dormitorio. Se entrega retapizado en verde.",e:"Se entrega retapizado",dims:null,p:18000,y:16500,g:[["divan-rest.jpg","Así queda retapizado"]]},
- {id:"sofa3",n:"Sofá de 3 cuerpos",tag:"Muebles",cat:"m",d:"Sofá amplio de brazos curvos con paneles de madera. Se retapiza a elección: felpa verde oliva o tipo cuero coñac.",e:"Se entrega retapizado",dims:null,p:30000,y:27500,g:[["sofa3-verde.jpg","Así queda en verde"]]},
- {id:"curvo",n:"Sofá curvo de 2 cuerpos",tag:"Muebles",cat:"m",d:"Sofá de líneas redondas, cómodo y profundo. Se entrega retapizado en felpa chocolate y con espuma nueva.",e:"Se entrega retapizado",dims:null,p:25000,y:22900,g:[["curvo-cafe.jpg","Así queda retapizado"]]},
- {id:"sillacrom",n:"Set de 4 sillas cromadas",tag:"Muebles",cat:"m",d:"Sillas de estructura cromada tipo cantilever, retapizadas en felpa verde oscuro.",e:"Set de 4",dims:null,p:22000,y:20170,g:[["silla-rest.jpg","Así quedan retapizadas"]]},
- {id:"ovalada",n:"Mesa ovalada bistró",tag:"Muebles",cat:"m",d:"Mesa de madera para 4, con base torneada en chocolate y cubierta tono roble miel.",e:"Se entrega restaurada",dims:null,p:10000,y:9170,g:[["ovalada-rest.jpg","Así queda restaurada"]]},
+{id:"divan",n:"Diván",tag:"Muebles",cat:"m",d:"Diván de un brazo tapizado en verde, ideal para living o dormitorio.",e:"Listo para usar",dims:null,p:18000,y:16500,g:[["divan-rest.jpg","En uso"]]},
+ {id:"sofa3",n:"Sofá de 3 cuerpos",tag:"Muebles",cat:"m",d:"Sofá amplio de brazos curvos con paneles de madera, tapizado en felpa verde oliva.",e:"Listo para usar",dims:null,p:30000,y:27500,g:[["sofa3-verde.jpg","En uso"]]},
+ {id:"curvo",n:"Sofá curvo de 2 cuerpos",tag:"Muebles",cat:"m",d:"Sofá de líneas redondas, cómodo y profundo, tapizado en felpa chocolate.",e:"Listo para usar",dims:null,p:25000,y:22900,g:[["curvo-cafe.jpg","En uso"]]},
+ {id:"sillacrom",n:"Set de 4 sillas cromadas",tag:"Muebles",cat:"m",d:"Sillas de estructura cromada tipo cantilever, tapizadas en felpa verde oscuro.",e:"Set de 4",dims:null,p:22000,y:20170,g:[["silla-rest.jpg","En uso"]]},
+ {id:"ovalada",n:"Mesa ovalada bistró",tag:"Muebles",cat:"m",d:"Mesa de madera para 4, con base torneada en chocolate y cubierta tono roble miel.",e:"Lista para usar",dims:null,p:10000,y:9170,g:[["ovalada-rest.jpg","En uso"]]},
  {id:"alfombra",n:"Alfombra STOCKHOLM",tag:"IKEA",d:"Lana tejida a mano, rayas negro y crudo. Se entrega recién lavada.",e:"2 años de uso",dims:null,p:10000,y:8500,g:[["alfombra-uso.jpg","En uso"]]},
  {id:"sitial",n:"Sitial giratorio DYVLINGE",tag:"IKEA",d:"Pana ancha naranja, base cromada de cinco patas. Gira y se ajusta.",e:"Pana Kelinge naranja",dims:null,p:7000,y:6000,g:[["sitial-uso.jpg","En uso"]]},
  {id:"camp",n:"Escritorio estilo campaña",tag:"Muebles",cat:"m",d:"Esquineros y manilla de bronce, cajón de madera. Ideal para un rincón de trabajo.",e:"Un cajón",dims:null,p:10000,y:9170,g:[["camp-limpio.jpg","Real"]]},
@@ -584,10 +607,7 @@ const D=[
  {id:"mesarect",n:"Mesa de comedor para 4",tag:"Muebles",cat:"m",d:"Madera clara, pie central con patas torneadas.",e:"Para 4 personas",dims:null,p:8000,y:7330,g:[["real-mesa-rect.jpg","Real"]]},
  {id:"camametal",n:"Cama 1 plaza de metal",tag:"Muebles",cat:"m",d:"Respaldo curvo de metal y perillas de bronce. Se arrienda sin colchón.",e:"Sin colchón",dims:null,p:8000,y:7330,g:[["real-cama-metal.jpg","Real"]]},
  {id:"switch",n:"Nintendo Switch",tag:"Electro",cat:"e",d:"Consola con sus dos controles Joy-Con y la base para conectarla a la tele. Hay 2 disponibles.",e:"2 disponibles",dims:null,p:15000,y:13800,g:[["switch-ref.jpg","Sobre blanco"]]},
-{id:"sitial2",n:"Par de sitiales",tag:"Muebles",cat:"m",d:"Dos sitiales iguales. Se arriendan juntos.",e:"Se arriendan juntos",dims:null,p:12000,y:11000,g:[["@sitial2","Real"]]},
-{id:"velador2",n:"Par de veladores",tag:"Muebles",cat:"m",d:"Dos veladores iguales, para los dos lados de la cama.",e:"Se arriendan juntos",dims:null,p:8000,y:7300,g:[["@velador2","Real"]]},
-{id:"mesita2",n:"Par de mesitas laterales",tag:"Muebles",cat:"m",d:"Dos mesitas para el living, al lado del sofá o de un sitial.",e:"Se arriendan juntas",dims:null,p:6000,y:5500,g:[["@mesita2","Real"]]},
-{id:"calefont",n:"Calefont",tag:"Electro",cat:"e",d:"Calefont a gas. La instalación la tiene que hacer un técnico certificado.",e:"Instalación aparte",dims:null,p:8000,y:7300,g:[["@calefont","Real"]]},
+{id:"calefont",n:"Calefont Bosch Therm 1500",tag:"Electro",cat:"e",d:"Nuevo. 7 litros, tiro natural, gas licuado. La instalación la tiene que hacer un técnico certificado.",e:"Nuevo",dims:null,p:8000,y:7300,g:[["calefont.jpg","Sobre blanco"]]},
 {id:"sella",n:"Selladora de pedal",tag:"Electro",cat:"e",d:"Selladora de bolsas plásticas con pedal y mesa de apoyo. Para emprendimientos, ferias o temporadas con muchos envíos.",e:"Para emprender",dims:null,p:3000,y:2800,g:[["selladora-ref.jpg","Sobre blanco"]]},
 {id:"parrilla",n:"Parrilla a gas 3 quemadores",tag:"Terraza",cat:"t",d:"Con bandejas laterales y ruedas. Se entrega limpia y sin balón de gas.",e:"Precio referencial",dims:null,p:12000,y:10200,g:[["@parrilla","En uso"]]},
  {id:"lterraza",n:"Living de terraza 4 personas",tag:"Terraza",cat:"t",d:"Sofá, dos sillones y mesa de centro para exterior.",e:"Precio referencial",dims:null,p:12000,y:0,g:[["@lterraza","En uso"]]},
@@ -680,5 +700,6 @@ renderGrid();renderCount();
 }
 </script>
 <script>(()=>{const t=document.getElementById("topbar"),sp=document.getElementById("topsp"),h=document.getElementById("inicio");let on=false;const f=()=>{const st=h.getBoundingClientRect().bottom<80;if(st!==on){on=st;if(st){sp.style.height=t.offsetHeight+"px";sp.classList.add("on");t.classList.add("stuck")}else{t.classList.remove("stuck");sp.classList.remove("on")}}};addEventListener("scroll",f,{passive:true});f()})()</script>
+<script>(()=>{const t=document.getElementById("topbar"),b=document.getElementById("mt");const set=o=>{t.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.querySelector("span").textContent=o?"Cerrar":"Menú"};b.addEventListener("click",()=>set(!t.classList.contains("open")));t.querySelectorAll("nav a,nav button").forEach(x=>x.addEventListener("click",()=>set(false)))})();</script>
 </body>
 </html>
